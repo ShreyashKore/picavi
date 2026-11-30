@@ -94,6 +94,8 @@ class MainFlutterWindow: NSWindow {
         self.shareFiles(arguments: call.arguments, result: result)
       case "detectFaces":
         self.detectFaces(arguments: call.arguments, result: result)
+      case "setFrameResizeCursor":
+        self.setFrameResizeCursor(arguments: call.arguments, result: result)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -458,6 +460,53 @@ class MainFlutterWindow: NSWindow {
       )
     }
     result(statuses.allSatisfy { $0 == noErr })
+  }
+
+  /// Shows AppKit's frame-resize cursor for an edge or corner. Flutter's own
+  /// cursor channel has no diagonal resize cursors on macOS. Returns false
+  /// (so Dart falls back) before macOS 15 or for an unknown edge.
+  private func setFrameResizeCursor(arguments: Any?, result: FlutterResult) {
+    guard #available(macOS 15.0, *) else {
+      result(false)
+      return
+    }
+    let positions: [String: NSCursor.FrameResizePosition] = [
+      "topLeft": .topLeft,
+      "top": .top,
+      "topRight": .topRight,
+      "right": .right,
+      "bottomRight": .bottomRight,
+      "bottom": .bottom,
+      "bottomLeft": .bottomLeft,
+      "left": .left,
+    ]
+    guard let name = stringValue(forKey: "edge", arguments: arguments),
+          let position = positions[name] else {
+      result(false)
+      return
+    }
+    let cursor = NSCursor.frameResize(position: position, directions: .all)
+    cursor.set()
+    rememberAsFlutterCursor(cursor)
+    result(true)
+  }
+
+  /// FlutterView re-applies the last cursor Flutter set whenever AppKit asks
+  /// it to (e.g. after a context menu); tell it about ours so it doesn't
+  /// snap back to the arrow.
+  private func rememberAsFlutterCursor(_ cursor: NSCursor) {
+    let selector = NSSelectorFromString("didUpdateMouseCursor:")
+    guard let root = resolveFlutterViewController()?.view else {
+      return
+    }
+    var views: [NSView] = [root]
+    while let view = views.popLast() {
+      if view.responds(to: selector) {
+        _ = view.perform(selector, with: cursor)
+        return
+      }
+      views.append(contentsOf: view.subviews)
+    }
   }
 
   private func resolveFlutterViewController() -> FlutterViewController? {

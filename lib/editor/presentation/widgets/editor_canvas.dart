@@ -55,6 +55,22 @@ class EditorCanvas extends StatelessWidget {
               imageSize,
               available,
             ).destination;
+            if (tool == EditorTool.crop) {
+              // The crop overlay spans the whole canvas so its handles can
+              // reach past the image's edges.
+              final draft = state.draft;
+              return CropOverlay(
+                imageRect: Alignment.center.inscribe(
+                  fitted,
+                  Offset.zero & constraints.biggest,
+                ),
+                rect: draft is CropEdit ? draft.rect : NormalizedRect.full,
+                imageSize: imageSize,
+                aspect: cropAspect,
+                onChanged: (rect) => onDraftChanged(CropEdit(rect)),
+                child: RgbaImageView(image: shown),
+              );
+            }
             return Center(
               child: SizedBox.fromSize(
                 size: fitted,
@@ -78,19 +94,6 @@ class EditorCanvas extends StatelessWidget {
     final image = RgbaImageView(image: shown);
     final draft = state.draft;
     switch (state.tool) {
-      case EditorTool.crop:
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            image,
-            CropOverlay(
-              rect: draft is CropEdit ? draft.rect : NormalizedRect.full,
-              imageSize: Size(width.toDouble(), height.toDouble()),
-              aspect: cropAspect,
-              onChanged: (rect) => onDraftChanged(CropEdit(rect)),
-            ),
-          ],
-        );
       case EditorTool.straighten:
         final radians = draft is StraightenEdit ? draft.radians : 0.0;
         final scale = straightenScale(width, height, radians);
@@ -134,6 +137,7 @@ class EditorCanvas extends StatelessWidget {
             ),
           ),
         );
+      case EditorTool.crop: // Laid out by build, around the whole canvas.
       case EditorTool.none:
       case EditorTool.tune:
       case EditorTool.effect:
