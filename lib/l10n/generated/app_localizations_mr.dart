@@ -563,10 +563,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get dropToOpen => 'उघडण्यासाठी सोडा';
 
   @override
-  String get saveRotationTooltip => 'फिरवणे जतन करा';
+  String get rotationSavedNotice => 'फिरवणे जतन केले';
 
   @override
-  String get rotationSavedNotice => 'फिरवणे जतन केले';
+  String get undoAction => 'पूर्ववत करा';
 
   @override
   String rotationUnsupportedNotice(String format) {
@@ -576,9 +576,6 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get rotationSaveFailedNotice =>
       'फिरवणे जतन करता आले नाही. मूळ फाइल बदललेली नाही.';
-
-  @override
-  String get shortcutSaveRotation => 'फिरवणे फाइलमध्ये जतन करा';
 
   @override
   String get editImageTooltip => 'प्रतिमा संपादित करा';
@@ -862,10 +859,6 @@ class AppLocalizationsMr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get rotationAddedToEditsNotice =>
-      'फिरवणे या प्रतिमेच्या संपादनांसह जतन केले';
 
   @override
   String get editedBadgeTooltip => 'संपादित';

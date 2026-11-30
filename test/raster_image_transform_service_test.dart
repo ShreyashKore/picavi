@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:oiv/viewer/data/services/png_metadata.dart';
 import 'package:oiv/viewer/data/services/raster_image_transform_service.dart';
 import 'package:oiv/viewer/domain/services/image_transform_service.dart';
 import 'package:path/path.dart' as p;
@@ -103,6 +104,88 @@ void main() {
     });
   });
 
+  group('rotating a PNG', () {
+    /// A 40×20 PNG with metadata the encoder can't write: gamma, DPI, EXIF
+    /// and a modification time before the pixels, international text after.
+    Uint8List pngWithMetadata() {
+      final image = img.Image(width: 40, height: 20);
+      for (final pixel in image) {
+        pixel.setRgb(pixel.x * 6, pixel.y * 12, 0);
+      }
+      final plain = img.encodePng(image);
+      const headerEnd = 8 + 25;
+      final end = plain.length - 12;
+      return Uint8List.fromList([
+        ...plain.sublist(0, headerEnd),
+        ...pngChunk('gAMA', [0, 0, 0xB1, 0x8F]),
+        ...pngChunk('pHYs', [0, 0, 0, 100, 0, 0, 0, 200, 1]),
+        ...pngChunk('eXIf', 'MM\x00*\x00\x00\x00\x08\x00\x00'.codeUnits),
+        ...pngChunk('tIME', [7, 234, 1, 2, 3, 4, 5]),
+        ...plain.sublist(headerEnd, end),
+        ...pngChunk(
+          'iTXt',
+          'XML:com.adobe.xmp\x00\x00\x00\x00\x00<x/>'.codeUnits,
+        ),
+        ...plain.sublist(end),
+      ]);
+    }
+
+    /// Each chunk's type and data, in order.
+    List<(String, List<int>)> chunksOf(Uint8List png) {
+      final data = ByteData.sublistView(png);
+      final chunks = <(String, List<int>)>[];
+      for (var offset = 8; offset < png.length;) {
+        final length = data.getUint32(offset);
+        chunks.add((
+          String.fromCharCodes(png, offset + 4, offset + 8),
+          png.sublist(offset + 8, offset + 8 + length),
+        ));
+        offset += 12 + length;
+      }
+      return chunks;
+    }
+
+    test('keeps the metadata and rotates the pixels exactly', () async {
+      final original = pngWithMetadata();
+
+      final rotated = rotateEncodedImage(original, '.png', 1)!;
+
+      final before = img.decodePng(original)!;
+      final after = img.decodePng(rotated)!;
+      expect((after.width, after.height), (20, 40));
+      for (final pixel in after) {
+        expect(
+          pixel,
+          before.getPixel(pixel.y, before.height - 1 - pixel.x),
+          reason: '(${pixel.x}, ${pixel.y})',
+        );
+      }
+      expect(await decodedSize(rotated), const ui.Size(20, 40));
+
+      final types = [for (final (type, _) in chunksOf(rotated)) type];
+      expect(types.first, 'IHDR');
+      expect(types.last, 'IEND');
+      expect(types, containsAll(['gAMA', 'pHYs', 'eXIf', 'iTXt']));
+      expect(types, isNot(contains('tIME')));
+      expect(types.indexOf('eXIf'), lessThan(types.indexOf('IDAT')));
+      expect(types.indexOf('iTXt'), greaterThan(types.lastIndexOf('IDAT')));
+    });
+
+    test('swaps the DPI axes on odd turns only', () {
+      List<int> physOf(Uint8List png) =>
+          chunksOf(png).firstWhere((chunk) => chunk.$1 == 'pHYs').$2;
+
+      final original = pngWithMetadata();
+
+      expect(physOf(rotateEncodedImage(original, '.png', 1)!), [
+        0, 0, 0, 200, 0, 0, 0, 100, 1, //
+      ]);
+      expect(physOf(rotateEncodedImage(original, '.png', 2)!), [
+        0, 0, 0, 100, 0, 0, 0, 200, 1, //
+      ]);
+    });
+  });
+
   group('RasterImageTransformService', () {
     late Directory directory;
     final service = RasterImageTransformService();
@@ -115,7 +198,7 @@ void main() {
       await directory.delete(recursive: true);
     });
 
-    test('rotates a PNG on disk and leaves no temp file', () async {
+    test('rotates a PNG in place and leaves no temp file', () async {
       final path = p.join(directory.path, 'wide.png');
       await File(
         path,

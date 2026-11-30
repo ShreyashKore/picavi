@@ -6,14 +6,17 @@ import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 
 import '../../domain/services/image_transform_service.dart';
+import 'png_metadata.dart';
 
 /// Saves rotations without losing quality:
 /// - JPEG: only the EXIF orientation tag changes; pixels and all other
 ///   metadata are left byte-for-byte as they were.
-/// - PNG / BMP: pixels are rotated and re-encoded losslessly.
+/// - PNG: pixels are rotated and re-encoded losslessly, keeping the
+///   original's metadata chunks (see [copyPngMetadata]).
+/// - BMP: pixels are rotated and re-encoded losslessly.
 ///
-/// The new file is written next to the original and swapped in with a
-/// rename, so a failure never leaves a half-written image.
+/// The file is rewritten in place rather than replaced, so it keeps its
+/// Finder tags, creation date, permissions and other attributes.
 class RasterImageTransformService implements ImageTransformService {
   static const Set<String> _jpegExtensions = {'.jpg', '.jpeg'};
   static const Set<String> _pixelExtensions = {'.png', '.bmp'};
@@ -48,7 +51,7 @@ class RasterImageTransformService implements ImageTransformService {
         return RotationSaveResult.failed;
       }
 
-      await _replaceFile(path, rotated);
+      await _overwrite(path, rotated, original);
       return RotationSaveResult.saved;
     } catch (error) {
       debugPrint('Unable to save rotation for $path: $error');
@@ -56,17 +59,20 @@ class RasterImageTransformService implements ImageTransformService {
     }
   }
 
-  static Future<void> _replaceFile(String path, Uint8List bytes) async {
-    final temporary = File(
-      p.join(p.dirname(path), '.${p.basename(path)}.picavi-tmp'),
-    );
+  /// Writes [bytes] over the file at [path], putting [original] back if
+  /// that fails part-way (e.g. the disk filled up: the truncated file frees
+  /// the room the original needs).
+  static Future<void> _overwrite(
+    String path,
+    Uint8List bytes,
+    Uint8List original,
+  ) async {
+    final file = File(path);
     try {
-      await temporary.writeAsBytes(bytes, flush: true);
-      await temporary.rename(path);
-    } finally {
-      if (await temporary.exists()) {
-        await temporary.delete();
-      }
+      await file.writeAsBytes(bytes, flush: true);
+    } catch (_) {
+      await file.writeAsBytes(original, flush: true);
+      rethrow;
     }
   }
 }
@@ -83,7 +89,11 @@ Uint8List? rotateEncodedImage(Uint8List bytes, String extension, int turns) {
       final image = img.decodePng(bytes);
       return image == null
           ? null
-          : img.encodePng(img.copyRotate(image, angle: 90 * turns));
+          : copyPngMetadata(
+              original: bytes,
+              rotated: img.encodePng(img.copyRotate(image, angle: 90 * turns)),
+              swapAxes: turns.isOdd,
+            );
     case '.bmp':
       final image = img.decodeBmp(bytes);
       return image == null

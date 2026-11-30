@@ -14,7 +14,6 @@ enum ViewerNoticeType {
   rotationSaved,
   rotationUnsupported,
   rotationSaveFailed,
-  rotationAddedToEdits,
   exported,
   exportFailed,
   quickFixApplied,

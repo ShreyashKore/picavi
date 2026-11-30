@@ -102,7 +102,11 @@ lib/
   `systemDecodedImageExtensions` (`.avif .heic .heif .tif .tiff`, macOS ImageIO only).
   Use `platformImageExtensions`; keep README, `Info.plist` and Swift lists in sync.
 - Never delete permanently: removal goes to the system Trash / Recycle Bin;
-  copy/move never overwrite. Image rewrites use temp file + rename.
+  copy/move never overwrite.
+- Rotation is the one change written into originals: saved as you rotate (with
+  Undo), rewritten in place so the file keeps its attributes. JPEG only changes
+  the EXIF orientation; PNG keeps its metadata chunks (`copyPngMetadata`). An
+  edited image's edits are turned to match (`ImageEdits.rotated`).
 - Edits are non-destructive: an ordered list of `EditOperation`s per image in a
   hidden per-folder `.picavi.json` (`SidecarImageEditRepository`, temp file +
   rename). Operation coordinates are normalised (0–1) to the image at that step.

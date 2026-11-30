@@ -37,7 +37,6 @@ List<_ShortcutEntry> _shortcutsForPlatform() {
     _ShortcutEntry(['E'], (l10n) => l10n.shortcutEdit),
     _ShortcutEntry(['S'], (l10n) => l10n.shortcutStar),
     _ShortcutEntry(['L'], (l10n) => l10n.shortcutLibrary),
-    _ShortcutEntry(['${command}S'], (l10n) => l10n.shortcutSaveRotation),
     _ShortcutEntry(['F2'], (l10n) => l10n.shortcutRename),
     _ShortcutEntry([
       Platform.isMacOS ? '⌫' : 'Delete',

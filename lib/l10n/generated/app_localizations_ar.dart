@@ -561,10 +561,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dropToOpen => 'أفلت للفتح';
 
   @override
-  String get saveRotationTooltip => 'حفظ التدوير';
+  String get rotationSavedNotice => 'تم حفظ التدوير';
 
   @override
-  String get rotationSavedNotice => 'تم حفظ التدوير';
+  String get undoAction => 'تراجع';
 
   @override
   String rotationUnsupportedNotice(String format) {
@@ -574,9 +574,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rotationSaveFailedNotice =>
       'تعذّر حفظ التدوير. لم يتغيّر الملف الأصلي.';
-
-  @override
-  String get shortcutSaveRotation => 'حفظ التدوير في الملف';
 
   @override
   String get editImageTooltip => 'تحرير الصورة';
@@ -861,10 +858,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get rotationAddedToEditsNotice =>
-      'تم حفظ التدوير مع تعديلات هذه الصورة';
 
   @override
   String get editedBadgeTooltip => 'معدّلة';

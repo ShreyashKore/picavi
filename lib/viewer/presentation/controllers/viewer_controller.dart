@@ -5,7 +5,6 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../editor/domain/entities/edit_operation.dart';
 import '../../../editor/domain/entities/export_options.dart';
 import '../../../editor/domain/entities/image_edits.dart';
 import '../../../editor/domain/repositories/image_edit_repository.dart';
@@ -75,6 +74,9 @@ class ViewerController extends ChangeNotifier {
   StreamSubscription<void>? _directoryWatch;
   Timer? _folderRefreshTimer;
   bool _isDisposed = false;
+
+  /// What [undoLastRotation] takes back.
+  ({String path, int turns})? _lastRotation;
 
   ViewerState get state => _state;
 
@@ -421,44 +423,20 @@ class ViewerController extends ChangeNotifier {
     }
   }
 
-  /// Writes [quarterTurnsClockwise] of rotation into the current image file.
-  /// On success the image's revision is bumped so views reload it.
-  Future<RotationSaveResult> saveCurrentRotation(
+  /// Rotates the image at [path] by [quarterTurnsClockwise] on disk; it can
+  /// be taken back with [undoLastRotation].
+  Future<RotationSaveResult> saveRotation(
+    String path,
     int quarterTurnsClockwise,
   ) async {
-    if (!_state.hasImages || quarterTurnsClockwise % 4 == 0) {
+    if (quarterTurnsClockwise % 4 == 0) {
       return RotationSaveResult.saved;
     }
 
-    final path = _state.currentImage.path;
-    final edits = _state.editsFor(path);
-    if (edits.isNotEmpty && _editRepository != null) {
-      // The edits' crop and red-eye positions refer to the unrotated image,
-      // so rotate after them instead of rewriting the file underneath.
-      final updated = await _saveEdits(
-        path,
-        edits.adding(RotateEdit(quarterTurnsClockwise % 4)),
-      );
-      _pushNotice(
-        updated
-            ? ViewerNoticeType.rotationAddedToEdits
-            : ViewerNoticeType.rotationSaveFailed,
-      );
-      return updated ? RotationSaveResult.saved : RotationSaveResult.failed;
-    }
-
-    final result = await _imageTransforms.saveRotation(
-      path,
-      quarterTurnsClockwise,
-    );
-
+    final result = await _rotateFile(path, quarterTurnsClockwise);
     switch (result) {
       case RotationSaveResult.saved:
-        await _evictImage?.call(path);
-        final images = _state.images
-            .map((image) => image.path == path ? image.nextRevision() : image)
-            .toList(growable: false);
-        _setState(_state.copyWith(images: images));
+        _lastRotation = (path: path, turns: quarterTurnsClockwise);
         _pushNotice(ViewerNoticeType.rotationSaved);
       case RotationSaveResult.unsupportedFormat:
         _pushNotice(
@@ -469,6 +447,39 @@ class ViewerController extends ChangeNotifier {
         _pushNotice(ViewerNoticeType.rotationSaveFailed);
     }
     return result;
+  }
+
+  /// Turns the image [saveRotation] last rotated back.
+  Future<void> undoLastRotation() async {
+    final last = _lastRotation;
+    _lastRotation = null;
+    if (last != null &&
+        await _rotateFile(last.path, -last.turns) != RotationSaveResult.saved) {
+      _pushNotice(ViewerNoticeType.rotationSaveFailed);
+    }
+  }
+
+  /// Rotates the file, turns its edits to match, and bumps its revision so
+  /// views reload it.
+  Future<RotationSaveResult> _rotateFile(String path, int turns) async {
+    final result = await _imageTransforms.saveRotation(path, turns);
+    if (result != RotationSaveResult.saved) {
+      return result;
+    }
+
+    final edits = _state.editsFor(path);
+    if (edits.isNotEmpty && !await _saveEdits(path, edits.rotated(turns))) {
+      // Turn the file back so it still matches its edits.
+      await _imageTransforms.saveRotation(path, -turns);
+      return RotationSaveResult.failed;
+    }
+
+    await _evictImage?.call(path);
+    final images = _state.images
+        .map((image) => image.path == path ? image.nextRevision() : image)
+        .toList(growable: false);
+    _setState(_state.copyWith(images: images));
+    return RotationSaveResult.saved;
   }
 
   // ---------------------------------------------------------------------------

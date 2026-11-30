@@ -19,6 +19,20 @@ class ImageEdits {
       ? this
       : ImageEdits(operations.sublist(0, operations.length - 1));
 
+  /// These edits for the original turned [quarterTurns] clockwise, so they
+  /// give the same result turned with it. Only crop and red-eye positions
+  /// change; every other operation looks the same either way round.
+  ImageEdits rotated(int quarterTurns) => ImageEdits([
+    for (final operation in operations)
+      switch (operation) {
+        CropEdit(:final rect) => CropEdit(rect.rotated(quarterTurns)),
+        RedEyeEdit(:final spots) => RedEyeEdit([
+          for (final spot in spots) spot.rotated(quarterTurns),
+        ]),
+        _ => operation,
+      },
+  ]);
+
   List<Object?> toJson() => [for (final op in operations) op.toJson()];
 
   static ImageEdits fromJson(Object? json) {

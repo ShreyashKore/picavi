@@ -23,6 +23,51 @@ List<int> pixelAt(RgbaImage image, int x, int y) {
 }
 
 void main() {
+  group('ImageEdits.rotated', () {
+    test('rotating the image first gives the same result, rotated', () {
+      // Crops that land on whole pixels whichever way round.
+      final source = paint(12, 8, (x, y) => [x * 20, y * 30, x * y, 255]);
+      const edits = ImageEdits([
+        CropEdit(NormalizedRect(0.25, 0, 1, 0.5)),
+        RotateEdit(1),
+        CropEdit(NormalizedRect(0, 1 / 3, 0.5, 1)),
+        RedEyeEdit([RedEyeSpot(0.25, 0.5, 0.1)]),
+      ]);
+
+      for (final turns in [1, 2, 3, -1]) {
+        final expected = rotateQuarterTurns(
+          applyEdits(source, edits.operations),
+          turns % 4,
+        );
+        final actual = applyEdits(
+          rotateQuarterTurns(source, turns % 4),
+          edits.rotated(turns).operations,
+        );
+        expect(
+          (actual.width, actual.height),
+          (expected.width, expected.height),
+          reason: '$turns turns',
+        );
+        expect(actual.pixels, expected.pixels, reason: '$turns turns');
+      }
+    });
+
+    test('moves positions a clockwise quarter turn', () {
+      expect(
+        const NormalizedRect(0.25, 0, 1, 0.5).rotated(1),
+        const NormalizedRect(0.5, 0.25, 1, 1),
+      );
+      expect(
+        const RedEyeSpot(0.25, 0.5, 0.1).rotated(1),
+        const RedEyeSpot(0.5, 0.25, 0.1),
+      );
+      expect(
+        const NormalizedRect(0.25, 0, 1, 0.5).rotated(4),
+        const NormalizedRect(0.25, 0, 1, 0.5),
+      );
+    });
+  });
+
   group('ImageEdits JSON', () {
     test('round-trips every operation type', () {
       const edits = ImageEdits([

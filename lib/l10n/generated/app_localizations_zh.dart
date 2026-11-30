@@ -538,10 +538,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dropToOpen => '松开以打开';
 
   @override
-  String get saveRotationTooltip => '保存旋转';
+  String get rotationSavedNotice => '旋转已保存';
 
   @override
-  String get rotationSavedNotice => '旋转已保存';
+  String get undoAction => '撤销';
 
   @override
   String rotationUnsupportedNotice(String format) {
@@ -550,9 +550,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rotationSaveFailedNotice => '无法保存旋转，原文件未更改。';
-
-  @override
-  String get shortcutSaveRotation => '将旋转保存到文件';
 
   @override
   String get editImageTooltip => '编辑图片';
@@ -832,9 +829,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get rotationAddedToEditsNotice => '旋转已与此图片的编辑一起保存';
 
   @override
   String get editedBadgeTooltip => '已编辑';

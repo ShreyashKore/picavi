@@ -98,8 +98,9 @@ architecture choices, so the decisions are called out up front.
 - ✅ `FileOperationsService`: move to Trash / Recycle Bin, rename, copy/move to
   folder, show in Finder/Explorer, copy image, Open with… (macOS via native
   channel; Windows/Linux via system tools).
-- ✅ Save rotation: lossless for JPEG (EXIF orientation edited in place), PNG/BMP
-  re-encoded losslessly; atomic temp-file + rename.
+- ✅ Rotation saved to the file as you rotate, with Undo: lossless for JPEG
+  (EXIF orientation edited), PNG (re-encoded, metadata chunks kept) and BMP;
+  written in place so the file keeps its attributes.
 - ✅ Slideshow settings: time per image, shuffle, loop, full screen while playing.
 - ✅ Fit / fill toggle, full screen toggle, drop files/folders to open.
 - ✅ Multi-select in the rail (⌘/Ctrl-click, Shift-click, select all).
@@ -127,7 +128,7 @@ architecture choices, so the decisions are called out up front.
   Feeling Lucky / auto contrast / auto colour, tuning, nine effects,
   undo/redo/revert, Esc/Enter/⌘Z shortcuts.
 - ✅ Viewer shows edited images (badge on thumbnails); rename/move/copy carry
-  edits; saving a rotation of an edited image becomes a rotate edit.
+  edits; rotating an edited image turns its edits with the file.
 - ✅ Export (JPEG/PNG, size, quality, camera EXIF kept, never overwrites) for
   one image or a selection; quick fixes and Remove edits on a selection.
 - Deferred / not done:

@@ -958,17 +958,17 @@ abstract class AppLocalizations {
   /// **'Drop to open'**
   String get dropToOpen;
 
-  /// Tooltip for the button that writes the current rotation into the file.
-  ///
-  /// In en, this message translates to:
-  /// **'Save rotation'**
-  String get saveRotationTooltip;
-
   /// Snackbar after the rotation was written to the file.
   ///
   /// In en, this message translates to:
   /// **'Rotation saved'**
   String get rotationSavedNotice;
+
+  /// Button on the rotation-saved notice that turns the image back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
 
   /// Snackbar when the format cannot be rotated on disk. {format} is like PNG or WEBP.
   ///
@@ -981,12 +981,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save the rotation. The original file is unchanged.'**
   String get rotationSaveFailedNotice;
-
-  /// Shortcut description.
-  ///
-  /// In en, this message translates to:
-  /// **'Save rotation to the file'**
-  String get shortcutSaveRotation;
 
   /// Tooltip for the button that opens the editor.
   ///
@@ -1401,12 +1395,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Removed the edits from 1 image} other{Removed the edits from {count} images}}'**
   String editsRemovedNotice(int count);
-
-  /// Viewer notice: the rotation of an edited image was saved with its other edits instead of rewriting the file.
-  ///
-  /// In en, this message translates to:
-  /// **'Rotation saved with this image\'s edits'**
-  String get rotationAddedToEditsNotice;
 
   /// Tooltip on the small mark of an image that has edits.
   ///

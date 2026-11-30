@@ -17,6 +17,20 @@ class NormalizedRect {
 
   bool get isFull => left <= 0 && top <= 0 && right >= 1 && bottom >= 1;
 
+  /// The same area on the image turned [quarterTurns] clockwise.
+  NormalizedRect rotated(int quarterTurns) {
+    var rect = this;
+    for (var i = 0; i < quarterTurns % 4; i++) {
+      rect = NormalizedRect(
+        1 - rect.bottom,
+        rect.left,
+        1 - rect.top,
+        rect.right,
+      );
+    }
+    return rect;
+  }
+
   /// Clamped into the unit square with at least [minSize] on each side.
   NormalizedRect clamped({double minSize = 0.01}) {
     final l = left.clamp(0.0, 1.0 - minSize);
@@ -354,6 +368,15 @@ class RedEyeSpot {
   final double x;
   final double y;
   final double radius;
+
+  /// The same spot on the image turned [quarterTurns] clockwise.
+  RedEyeSpot rotated(int quarterTurns) {
+    var (x, y) = (this.x, this.y);
+    for (var i = 0; i < quarterTurns % 4; i++) {
+      (x, y) = (1 - y, x);
+    }
+    return RedEyeSpot(x, y, radius);
+  }
 
   List<double> toJson() => [x, y, radius];
 

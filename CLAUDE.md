@@ -126,8 +126,12 @@ dependencies behind a `domain/` interface so they stay swappable.
   README, `macos/Runner/Info.plist` and the Swift `supportedImageExtensions` in sync.
 - **Never delete permanently.** File removal goes through the system Trash /
   Recycle Bin (`FileOperationsService.moveToTrash`); copy/move never overwrite.
-- **Writing image files** (`RasterImageTransformService`) goes through a temp
-  file + rename, and JPEG rotation only edits the EXIF orientation value.
+- **Rotation is the one change written into originals.** The viewer saves it
+  to the file as soon as you rotate (with Undo on the notice).
+  `RasterImageTransformService` rewrites the file in place so it keeps its
+  attributes: JPEG only changes the EXIF orientation value, and PNG keeps its
+  metadata chunks (`copyPngMetadata`). An edited image's saved edits are turned
+  to match (`ImageEdits.rotated`).
 - **Edits are non-destructive.** The editor never writes to the original: edits
   are an ordered list of `EditOperation`s stored per folder in a hidden
   `.picavi.json` sidecar (`SidecarImageEditRepository`, written via temp file +

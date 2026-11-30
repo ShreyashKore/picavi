@@ -426,7 +426,7 @@ void main() {
     test('saves, evicts the cache, then bumps the revision', () async {
       final fixture = await _openFolder(ab, open: '/images/a.png');
 
-      final result = await fixture.controller.saveCurrentRotation(1);
+      final result = await fixture.controller.saveRotation('/images/a.png', 1);
 
       expect(result, RotationSaveResult.saved);
       expect(fixture.transforms.calls, [('/images/a.png', 1)]);
@@ -442,7 +442,7 @@ void main() {
     test('no rotation means nothing to save', () async {
       final fixture = await _openFolder(ab, open: '/images/a.png');
 
-      await fixture.controller.saveCurrentRotation(4);
+      await fixture.controller.saveRotation('/images/a.png', 4);
 
       expect(fixture.transforms.calls, isEmpty);
       expect(fixture.controller.state.notice, isNull);
@@ -452,7 +452,7 @@ void main() {
       final fixture = await _openFolder(ab, open: '/images/b.webp');
       fixture.transforms.result = RotationSaveResult.unsupportedFormat;
 
-      await fixture.controller.saveCurrentRotation(2);
+      await fixture.controller.saveRotation('/images/b.webp', 2);
 
       expect(
         fixture.controller.state.notice?.type,
@@ -467,13 +467,27 @@ void main() {
       final fixture = await _openFolder(ab, open: '/images/a.png');
       fixture.transforms.result = RotationSaveResult.failed;
 
-      await fixture.controller.saveCurrentRotation(1);
+      await fixture.controller.saveRotation('/images/a.png', 1);
 
       expect(
         fixture.controller.state.notice?.type,
         ViewerNoticeType.rotationSaveFailed,
       );
       expect(fixture.controller.state.currentImage.revision, 0);
+    });
+
+    test('undo turns the last rotation back, once', () async {
+      final fixture = await _openFolder(ab, open: '/images/a.png');
+      await fixture.controller.saveRotation('/images/a.png', 1);
+
+      await fixture.controller.undoLastRotation();
+      await fixture.controller.undoLastRotation();
+
+      expect(fixture.transforms.calls, [
+        ('/images/a.png', 1),
+        ('/images/a.png', -1),
+      ]);
+      expect(fixture.controller.state.currentImage.revision, 2);
     });
   });
 
@@ -533,25 +547,49 @@ void main() {
       );
     });
 
-    test('rotating an edited image adds the rotation to its edits', () async {
+    test('rotating an edited image rotates the file and its edits', () async {
+      const cropped = ImageEdits([
+        CropEdit(NormalizedRect(0, 0, 0.5, 0.25)),
+        EffectEdit(EffectKind.sepia, 1),
+      ]);
+      final fixture = await _openFolder(
+        abc,
+        open: '/images/a.png',
+        savedEdits: {'/images/a.png': cropped},
+      );
+      await pumpEventQueue();
+
+      final result = await fixture.controller.saveRotation('/images/a.png', 1);
+
+      expect(result, RotationSaveResult.saved);
+      expect(fixture.transforms.calls, [('/images/a.png', 1)]);
+      expect(fixture.edits.stored['/images/a.png'], cropped.rotated(1));
+      expect(
+        fixture.controller.state.editsFor('/images/a.png'),
+        cropped.rotated(1),
+      );
+    });
+
+    test('turns the file back if its edits cannot follow', () async {
       final fixture = await _openFolder(
         abc,
         open: '/images/a.png',
         savedEdits: {'/images/a.png': sepia},
       );
       await pumpEventQueue();
+      fixture.edits.failSaves = true;
 
-      final result = await fixture.controller.saveCurrentRotation(3);
+      final result = await fixture.controller.saveRotation('/images/a.png', 1);
 
-      expect(result, RotationSaveResult.saved);
-      expect(fixture.transforms.calls, isEmpty);
-      expect(
-        fixture.edits.stored['/images/a.png']?.operations.last,
-        const RotateEdit(3),
-      );
+      expect(result, RotationSaveResult.failed);
+      expect(fixture.transforms.calls, [
+        ('/images/a.png', 1),
+        ('/images/a.png', -1),
+      ]);
+      expect(fixture.controller.state.editsFor('/images/a.png'), sepia);
       expect(
         fixture.controller.state.notice?.type,
-        ViewerNoticeType.rotationAddedToEdits,
+        ViewerNoticeType.rotationSaveFailed,
       );
     });
 

@@ -14,7 +14,8 @@ abstract class ImageTransformService {
   /// Whether [saveRotation] can handle the format of [path].
   bool canSaveRotation(String path);
 
-  /// Rotates the image at [path] by [quarterTurnsClockwise] (1–3) on disk.
+  /// Rotates the image at [path] by [quarterTurnsClockwise] on disk
+  /// (negative turns go anticlockwise).
   Future<RotationSaveResult> saveRotation(
     String path,
     int quarterTurnsClockwise,

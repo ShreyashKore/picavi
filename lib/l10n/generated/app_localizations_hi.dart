@@ -562,10 +562,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dropToOpen => 'खोलने के लिए छोड़ें';
 
   @override
-  String get saveRotationTooltip => 'घुमाव सहेजें';
+  String get rotationSavedNotice => 'घुमाव सहेजा गया';
 
   @override
-  String get rotationSavedNotice => 'घुमाव सहेजा गया';
+  String get undoAction => 'पूर्ववत करें';
 
   @override
   String rotationUnsupportedNotice(String format) {
@@ -575,9 +575,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rotationSaveFailedNotice =>
       'घुमाव सहेजा नहीं जा सका। मूल फ़ाइल नहीं बदली।';
-
-  @override
-  String get shortcutSaveRotation => 'घुमाव फ़ाइल में सहेजें';
 
   @override
   String get editImageTooltip => 'छवि संपादित करें';
@@ -863,10 +860,6 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get rotationAddedToEditsNotice =>
-      'घुमाव इस छवि के संपादनों के साथ सहेजा गया';
 
   @override
   String get editedBadgeTooltip => 'संपादित';

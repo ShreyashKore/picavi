@@ -126,6 +126,13 @@ class _ViewerScreenState extends State<ViewerScreen>
   String? _lastImagePath;
   DefaultViewerStatus? _defaultViewerStatus;
 
+  /// Rotations are written to the file once the user stops turning the
+  /// image, so R R R is saved as one rotation; saves run one at a time.
+  static const Duration _rotationSaveDelay = Duration(milliseconds: 600);
+  Timer? _rotationSaveTimer;
+  ({String path, int turns})? _pendingRotation;
+  Future<void> _rotationSaves = Future<void>.value();
+
   @override
   void initState() {
     super.initState();
@@ -207,6 +214,7 @@ class _ViewerScreenState extends State<ViewerScreen>
     windowManager.removeListener(this);
     _stopSlideshow(rebuild: false);
     _liveTextTimer?.cancel();
+    _rotationSaveTimer?.cancel();
     _liveTextController.dispose();
     _imageViewerController
       ..removeListener(_onImageViewerChanged)
@@ -760,13 +768,38 @@ class _ViewerScreenState extends State<ViewerScreen>
     }
   }
 
-  Future<void> _saveRotation() async {
-    final turns = _imageViewerController.value.rotationQuarterTurns;
-    if (turns % 4 == 0 || !_controller.state.hasImages) {
+  /// Turns the current image by [quarterTurns] (clockwise when positive)
+  /// on screen, and saves the rotation to the file shortly after.
+  void _rotate(int quarterTurns) {
+    if (!_controller.state.hasImages) {
       return;
     }
-    _stopSlideshow();
-    await _controller.saveCurrentRotation(turns);
+    final path = _controller.state.currentImage.path;
+    if (_pendingRotation?.path != path) {
+      _savePendingRotation();
+    }
+    if (quarterTurns > 0) {
+      _imageViewerController.rotateRight();
+    } else {
+      _imageViewerController.rotateLeft();
+    }
+    _pendingRotation = (
+      path: path,
+      turns: (_pendingRotation?.turns ?? 0) + quarterTurns,
+    );
+    _rotationSaveTimer?.cancel();
+    _rotationSaveTimer = Timer(_rotationSaveDelay, _savePendingRotation);
+  }
+
+  void _savePendingRotation() {
+    _rotationSaveTimer?.cancel();
+    final pending = _pendingRotation;
+    _pendingRotation = null;
+    if (pending != null) {
+      _rotationSaves = _rotationSaves.then(
+        (_) => _controller.saveRotation(pending.path, pending.turns),
+      );
+    }
   }
 
   void _toggleInfoOverlay() {
@@ -1182,7 +1215,19 @@ class _ViewerScreenState extends State<ViewerScreen>
     final messenger = ScaffoldMessenger.maybeOf(context);
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(_localizedNoticeMessage(notice))));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(_localizedNoticeMessage(notice)),
+          action: notice.type == ViewerNoticeType.rotationSaved
+              ? SnackBarAction(
+                  label: context.l10n.undoAction,
+                  onPressed: () => _rotationSaves = _rotationSaves.then(
+                    (_) => _controller.undoLastRotation(),
+                  ),
+                )
+              : null,
+        ),
+      );
     _controller.clearNotice();
   }
 
@@ -1214,7 +1259,6 @@ class _ViewerScreenState extends State<ViewerScreen>
         notice.detail ?? '',
       ),
       ViewerNoticeType.rotationSaveFailed => l10n.rotationSaveFailedNotice,
-      ViewerNoticeType.rotationAddedToEdits => l10n.rotationAddedToEditsNotice,
       ViewerNoticeType.exported => l10n.exportedNotice(notice.count),
       ViewerNoticeType.exportFailed => l10n.exportFailedNotice(notice.count),
       ViewerNoticeType.quickFixApplied => l10n.quickFixAppliedNotice(
@@ -1400,9 +1444,6 @@ class _ViewerScreenState extends State<ViewerScreen>
     if (key == LogicalKeyboardKey.backspace) {
       return () => unawaited(_confirmAndTrash());
     }
-    if (key == LogicalKeyboardKey.keyS) {
-      return () => unawaited(_saveRotation());
-    }
     return null;
   }
 
@@ -1441,9 +1482,7 @@ class _ViewerScreenState extends State<ViewerScreen>
       return _toggleFullScreen;
     }
     if (key == LogicalKeyboardKey.keyR) {
-      return isShiftPressed
-          ? _imageViewerController.rotateLeft
-          : _imageViewerController.rotateRight;
+      return () => _rotate(isShiftPressed ? -1 : 1);
     }
     if (key == LogicalKeyboardKey.keyI) {
       return _toggleInfoOverlay;
@@ -1689,16 +1728,13 @@ class _ViewerScreenState extends State<ViewerScreen>
                     onPrevious: () => unawaited(_goToRelativeIndex(-1)),
                     onTogglePlay: _toggleSlideshow,
                     onNext: () => unawaited(_goToRelativeIndex(1)),
-                    onRotateLeft: _imageViewerController.rotateLeft,
-                    onRotateRight: _imageViewerController.rotateRight,
+                    onRotateLeft: () => _rotate(-1),
+                    onRotateRight: () => _rotate(1),
                     onToggleInfo: _toggleInfoOverlay,
                     isFillingWindow: imageViewState.isFillingViewport,
                     onToggleFitFill: _imageViewerController.toggleFitFill,
                     isFullScreen: _isFullScreen,
                     onToggleFullScreen: _toggleFullScreen,
-                    onSaveRotation: imageViewState.rotationQuarterTurns % 4 != 0
-                        ? () => unawaited(_saveRotation())
-                        : null,
                     showInfo: _showInfoOverlay,
                     onEdit: _canEditCurrent
                         ? () => unawaited(_openEditor())

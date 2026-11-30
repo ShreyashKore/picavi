@@ -569,10 +569,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dropToOpen => 'Suelta para abrir';
 
   @override
-  String get saveRotationTooltip => 'Guardar rotación';
+  String get rotationSavedNotice => 'Rotación guardada';
 
   @override
-  String get rotationSavedNotice => 'Rotación guardada';
+  String get undoAction => 'Deshacer';
 
   @override
   String rotationUnsupportedNotice(String format) {
@@ -582,9 +582,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rotationSaveFailedNotice =>
       'No se pudo guardar la rotación. El archivo original no ha cambiado.';
-
-  @override
-  String get shortcutSaveRotation => 'Guardar la rotación en el archivo';
 
   @override
   String get editImageTooltip => 'Editar imagen';
@@ -870,10 +867,6 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get rotationAddedToEditsNotice =>
-      'Giro guardado con las ediciones de esta imagen';
 
   @override
   String get editedBadgeTooltip => 'Editada';

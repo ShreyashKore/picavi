@@ -46,7 +46,7 @@ Open one image and every supported image in its folder loads into the filmstrip.
 
 - Smooth zoom, pan and rotate, fit / fill window, full screen, and an EXIF info panel.
 - Slideshow with adjustable timing, shuffle, loop and optional full screen.
-- Rotations can be saved to the file — losslessly for JPEG (only the EXIF orientation changes), PNG and BMP.
+- Rotating saves to the file right away, with Undo — losslessly for JPEG (only the EXIF orientation changes), PNG (metadata kept) and BMP.
 - Rename, copy, move, show in Finder / Explorer, open with another app, or move to the Trash / Recycle Bin — one image or a whole selection.
 - Sort by name (natural order, so `IMG_2` comes before `IMG_10`), date modified, size or type. The filmstrip refreshes when files are added or removed.
 - Drop images or folders onto the window, and reopen recent folders from the start screen.
@@ -144,8 +144,8 @@ to fetch its interface font.
 
 ### Will it change or delete my originals?
 
-Edits never do. The one thing written into a photo is a rotation you choose to
-save. Deleting moves files to the Trash / Recycle Bin, and copies and moves never
+Edits never do. The one thing written into a photo is its rotation, which you
+can undo from the notice. Deleting moves files to the Trash / Recycle Bin, and copies and moves never
 overwrite.
 
 ### Which image formats are supported?
@@ -167,7 +167,6 @@ Press `?` in the viewer to see these in the app.
 | `0` | Fit / fill window |
 | `F` / `F11` | Full screen on / off |
 | `R` / `Shift+R` | Rotate right / left |
-| `⌘S` / `Ctrl+S` | Save rotation to the file |
 | `I` | Show / hide image info |
 | `E` | Edit image |
 | `S` | Star / remove star |

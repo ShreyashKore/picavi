@@ -568,13 +568,13 @@
   "@dropToOpen": {
     "description": "Shown while files are dragged over the window."
   },
-  "saveRotationTooltip": "Save rotation",
-  "@saveRotationTooltip": {
-    "description": "Tooltip for the button that writes the current rotation into the file."
-  },
   "rotationSavedNotice": "Rotation saved",
   "@rotationSavedNotice": {
     "description": "Snackbar after the rotation was written to the file."
+  },
+  "undoAction": "Undo",
+  "@undoAction": {
+    "description": "Button on the rotation-saved notice that turns the image back."
   },
   "rotationUnsupportedNotice": "Rotation can't be saved for {format} images yet",
   "@rotationUnsupportedNotice": {
@@ -588,10 +588,6 @@
   "rotationSaveFailedNotice": "Couldn't save the rotation. The original file is unchanged.",
   "@rotationSaveFailedNotice": {
     "description": "Snackbar when writing the rotation failed."
-  },
-  "shortcutSaveRotation": "Save rotation to the file",
-  "@shortcutSaveRotation": {
-    "description": "Shortcut description."
   },
   "editImageTooltip": "Edit image",
   "@editImageTooltip": {
@@ -928,10 +924,6 @@
         "type": "int"
       }
     }
-  },
-  "rotationAddedToEditsNotice": "Rotation saved with this image's edits",
-  "@rotationAddedToEditsNotice": {
-    "description": "Viewer notice: the rotation of an edited image was saved with its other edits instead of rewriting the file."
   },
   "editedBadgeTooltip": "Edited",
   "@editedBadgeTooltip": {
