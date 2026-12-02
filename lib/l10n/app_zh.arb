@@ -371,5 +371,21 @@
   "peopleForgetMessage": "其人脸将回到“未命名的人脸”。照片不会改变。",
   "peopleIsThis": "这是 {name} 吗？",
   "peopleYes": "是",
-  "peopleNo": "不是"
+  "peopleNo": "不是",
+  "menuFile": "文件",
+  "menuEdit": "编辑",
+  "menuView": "显示",
+  "menuImage": "图像",
+  "menuGo": "前往",
+  "menuWindow": "窗口",
+  "menuHelp": "帮助",
+  "menuSettings": "设置…",
+  "menuOpen": "打开…",
+  "menuCopy": "拷贝",
+  "menuSelectAll": "全选",
+  "menuCloseWindow": "关闭窗口",
+  "menuEditImage": "编辑…",
+  "menuFirstImage": "第一张图像",
+  "menuLastImage": "最后一张图像",
+  "menuZoomToFit": "适合窗口大小"
 }

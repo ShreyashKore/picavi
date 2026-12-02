@@ -371,5 +371,21 @@
   "peopleForgetMessage": "उनके चेहरे बेनाम चेहरों में लौट जाएँगे। फ़ोटो नहीं बदलतीं।",
   "peopleIsThis": "क्या यह {name} है?",
   "peopleYes": "हाँ",
-  "peopleNo": "नहीं"
+  "peopleNo": "नहीं",
+  "menuFile": "फ़ाइल",
+  "menuEdit": "संपादित करें",
+  "menuView": "देखें",
+  "menuImage": "छवि",
+  "menuGo": "जाएँ",
+  "menuWindow": "विंडो",
+  "menuHelp": "सहायता",
+  "menuSettings": "सेटिंग…",
+  "menuOpen": "खोलें…",
+  "menuCopy": "कॉपी करें",
+  "menuSelectAll": "सभी चुनें",
+  "menuCloseWindow": "विंडो बंद करें",
+  "menuEditImage": "संपादित करें…",
+  "menuFirstImage": "पहली छवि",
+  "menuLastImage": "आखिरी छवि",
+  "menuZoomToFit": "विंडो में फ़िट करें"
 }

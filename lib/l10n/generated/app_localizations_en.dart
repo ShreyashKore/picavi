@@ -1486,4 +1486,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get peopleNo => 'No';
+
+  @override
+  String get menuFile => 'File';
+
+  @override
+  String get menuEdit => 'Edit';
+
+  @override
+  String get menuView => 'View';
+
+  @override
+  String get menuImage => 'Image';
+
+  @override
+  String get menuGo => 'Go';
+
+  @override
+  String get menuWindow => 'Window';
+
+  @override
+  String get menuHelp => 'Help';
+
+  @override
+  String get menuSettings => 'Settings…';
+
+  @override
+  String get menuOpen => 'Open…';
+
+  @override
+  String get menuCopy => 'Copy';
+
+  @override
+  String get menuSelectAll => 'Select All';
+
+  @override
+  String get menuCloseWindow => 'Close Window';
+
+  @override
+  String get menuEditImage => 'Edit…';
+
+  @override
+  String get menuFirstImage => 'First Image';
+
+  @override
+  String get menuLastImage => 'Last Image';
+
+  @override
+  String get menuZoomToFit => 'Zoom to Fit';
 }

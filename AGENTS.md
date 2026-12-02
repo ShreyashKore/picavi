@@ -151,7 +151,10 @@ interface implementations and asserting on the resulting `ViewerState` (see
 
 - Generated files (`lib/l10n/generated/`, Flutter plugin registrants) are not hand-editable.
 - Zoom/pan is the custom `InteractiveImageViewer` (no `photo_view` dependency).
-- Viewer keyboard shortcuts live in `ViewerScreen._shortcutActionFor`; keep the
-  list in `keyboard_shortcuts_dialog.dart` in sync.
+- Viewer keyboard shortcuts live in `ViewerScreen._shortcutActionFor`; on macOS the
+  ⌘ shortcuts live in the menu bar (`viewer_menu_bar.dart`). Keep the list in
+  `keyboard_shortcuts_dialog.dart` in sync.
+- Window size/position are remembered (`WindowBoundsService`); macOS gets a native
+  menu bar (`ViewerMenuBar`) and behind-window blur (`MainFlutterWindow.swift`).
 - Dark theme only — no light theme.
 - Use `AppImage` (handles raster + SVG), not raw `Image`.

@@ -371,5 +371,21 @@
   "peopleForgetMessage": "تعود وجوههم إلى الوجوه بلا اسم. لا تتغير الصور.",
   "peopleIsThis": "هل هذا {name}؟",
   "peopleYes": "نعم",
-  "peopleNo": "لا"
+  "peopleNo": "لا",
+  "menuFile": "ملف",
+  "menuEdit": "تحرير",
+  "menuView": "عرض",
+  "menuImage": "صورة",
+  "menuGo": "انتقال",
+  "menuWindow": "نافذة",
+  "menuHelp": "مساعدة",
+  "menuSettings": "الإعدادات…",
+  "menuOpen": "فتح…",
+  "menuCopy": "نسخ",
+  "menuSelectAll": "تحديد الكل",
+  "menuCloseWindow": "إغلاق النافذة",
+  "menuEditImage": "تحرير…",
+  "menuFirstImage": "الصورة الأولى",
+  "menuLastImage": "الصورة الأخيرة",
+  "menuZoomToFit": "ملاءمة النافذة"
 }

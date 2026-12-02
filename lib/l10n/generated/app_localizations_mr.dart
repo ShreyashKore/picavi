@@ -1483,4 +1483,52 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get peopleNo => 'नाही';
+
+  @override
+  String get menuFile => 'फाइल';
+
+  @override
+  String get menuEdit => 'संपादन';
+
+  @override
+  String get menuView => 'पहा';
+
+  @override
+  String get menuImage => 'प्रतिमा';
+
+  @override
+  String get menuGo => 'जा';
+
+  @override
+  String get menuWindow => 'विंडो';
+
+  @override
+  String get menuHelp => 'मदत';
+
+  @override
+  String get menuSettings => 'सेटिंग्ज…';
+
+  @override
+  String get menuOpen => 'उघडा…';
+
+  @override
+  String get menuCopy => 'कॉपी करा';
+
+  @override
+  String get menuSelectAll => 'सर्व निवडा';
+
+  @override
+  String get menuCloseWindow => 'विंडो बंद करा';
+
+  @override
+  String get menuEditImage => 'संपादित करा…';
+
+  @override
+  String get menuFirstImage => 'पहिली प्रतिमा';
+
+  @override
+  String get menuLastImage => 'शेवटची प्रतिमा';
+
+  @override
+  String get menuZoomToFit => 'विंडोमध्ये बसवा';
 }

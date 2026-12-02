@@ -59,6 +59,7 @@ import '../widgets/rename_image_dialog.dart';
 import '../widgets/viewer_actions_menu.dart';
 import '../widgets/viewer_control_bar.dart';
 import '../widgets/viewer_empty_state.dart';
+import '../widgets/viewer_menu_bar.dart';
 import '../widgets/viewer_thumbnail_rail.dart';
 import '../widgets/viewer_top_overlay.dart';
 import 'settings_screen.dart';
@@ -1429,6 +1430,10 @@ class _ViewerScreenState extends State<ViewerScreen>
   /// Cmd (macOS) / Ctrl (Windows, Linux) shortcuts. Keep in sync with
   /// `keyboard_shortcuts_dialog.dart`.
   VoidCallback? _commandShortcutActionFor(LogicalKeyboardKey key) {
+    // On macOS the Edit and File menus own ⌘C, ⌘A and ⌘⌫.
+    if (Platform.isMacOS) {
+      return null;
+    }
     if (key == LogicalKeyboardKey.keyC) {
       if (_liveTextController.hasSelection) {
         return () => unawaited(_copyLiveText());
@@ -1549,7 +1554,7 @@ class _ViewerScreenState extends State<ViewerScreen>
       ],
     );
 
-    return CallbackShortcuts(
+    final screen = CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): _handleEscape,
       },
@@ -1585,6 +1590,89 @@ class _ViewerScreenState extends State<ViewerScreen>
         ),
       ),
     );
+    if (!Platform.isMacOS) {
+      return screen;
+    }
+    return ViewerMenuBar(actions: _menuActions(state), child: screen);
+  }
+
+  /// Menu bar wiring. Items are disabled while another screen or dialog is
+  /// on top, so menu shortcuts never act on the viewer underneath it.
+  ViewerMenuActions _menuActions(ViewerState state) {
+    final onTop = ModalRoute.of(context)?.isCurrent ?? true;
+    final hasImage = onTop && state.hasImages;
+    VoidCallback? image(VoidCallback action) => hasImage ? action : null;
+    final images = hasImage ? state.images.length : 0;
+
+    return ViewerMenuActions(
+      onOpen: onTop ? () => unawaited(_pickAndOpenImage()) : null,
+      onSettings: onTop ? () => unawaited(_openSettings()) : null,
+      onLibrary: onTop ? () => unawaited(_openLibrary()) : null,
+      onCloseWindow: onTop ? _closeApp : null,
+      onCopy: image(_copyFromMenu),
+      onSelectAll: image(_selectAllFromMenu),
+      onZoomIn: image(_imageViewerController.zoomIn),
+      onZoomOut: image(_imageViewerController.zoomOut),
+      onActualSize: image(_imageViewerController.zoomToOneToOne),
+      onZoomToFit: image(_imageViewerController.toggleFitFill),
+      onToggleInfo: image(_toggleInfoOverlay),
+      onToggleSlideshow: images > 1 ? _toggleSlideshow : null,
+      onRotateRight: image(() => _rotate(1)),
+      onRotateLeft: image(() => _rotate(-1)),
+      onToggleStar: image(() => unawaited(_controller.toggleStarTargets())),
+      onFileAction: hasImage
+          ? (action) => unawaited(_handleFileAction(action))
+          : null,
+      onNext: images > 1 ? () => unawaited(_goToRelativeIndex(1)) : null,
+      onPrevious: images > 1 ? () => unawaited(_goToRelativeIndex(-1)) : null,
+      onFirst: images > 1 ? () => unawaited(_goToIndex(0)) : null,
+      onLast: images > 1 ? () => unawaited(_goToIndex(images - 1)) : null,
+      onShowShortcuts: onTop ? () => unawaited(_showKeyboardShortcuts()) : null,
+      hasEdits:
+          hasImage &&
+          state.actionTargets.any((path) => state.editsFor(path).isNotEmpty),
+      canEdit: _canEditCurrent && state.actionTargets.length <= 1,
+      canShare: _controller.canShare,
+      isStarred:
+          hasImage && state.photoInfoFor(state.currentImage.path).starred,
+      isInfoShown: _showInfoOverlay,
+      isPlaying: _isPlaying,
+      targetCount: hasImage ? state.actionTargets.length : 1,
+    );
+  }
+
+  /// A focused text field keeps ⌘C / ⌘A; otherwise they act on the viewer.
+  bool _invokeOnFocusedTextField(Intent intent) {
+    final focusContext = FocusManager.instance.primaryFocus?.context;
+    if (focusContext == null ||
+        focusContext.findAncestorWidgetOfExactType<EditableText>() == null) {
+      return false;
+    }
+    return Actions.maybeInvoke(focusContext, intent) != null;
+  }
+
+  void _copyFromMenu() {
+    if (_invokeOnFocusedTextField(CopySelectionTextIntent.copy)) {
+      return;
+    }
+    if (_liveTextController.hasSelection) {
+      unawaited(_copyLiveText());
+    } else {
+      unawaited(_controller.copyCurrentImageToClipboard());
+    }
+  }
+
+  void _selectAllFromMenu() {
+    if (_invokeOnFocusedTextField(
+      const SelectAllTextIntent(SelectionChangedCause.keyboard),
+    )) {
+      return;
+    }
+    if (_liveTextController.hasSelection) {
+      _liveTextController.selectAll();
+    } else {
+      _controller.selectAll();
+    }
   }
 
   Widget _buildEmptyState() {

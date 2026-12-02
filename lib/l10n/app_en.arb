@@ -1712,5 +1712,69 @@
   "peopleNo": "No",
   "@peopleNo": {
     "description": "Tooltip: no, this is not the person."
+  },
+  "menuFile": "File",
+  "@menuFile": {
+    "description": "macOS menu bar: menuFile."
+  },
+  "menuEdit": "Edit",
+  "@menuEdit": {
+    "description": "macOS menu bar: menuEdit."
+  },
+  "menuView": "View",
+  "@menuView": {
+    "description": "macOS menu bar: menuView."
+  },
+  "menuImage": "Image",
+  "@menuImage": {
+    "description": "macOS menu bar: menuImage."
+  },
+  "menuGo": "Go",
+  "@menuGo": {
+    "description": "macOS menu bar: menuGo."
+  },
+  "menuWindow": "Window",
+  "@menuWindow": {
+    "description": "macOS menu bar: menuWindow."
+  },
+  "menuHelp": "Help",
+  "@menuHelp": {
+    "description": "macOS menu bar: menuHelp."
+  },
+  "menuSettings": "Settings…",
+  "@menuSettings": {
+    "description": "macOS menu bar: menuSettings."
+  },
+  "menuOpen": "Open…",
+  "@menuOpen": {
+    "description": "macOS menu bar: menuOpen."
+  },
+  "menuCopy": "Copy",
+  "@menuCopy": {
+    "description": "macOS menu bar: menuCopy."
+  },
+  "menuSelectAll": "Select All",
+  "@menuSelectAll": {
+    "description": "macOS menu bar: menuSelectAll."
+  },
+  "menuCloseWindow": "Close Window",
+  "@menuCloseWindow": {
+    "description": "macOS menu bar: menuCloseWindow."
+  },
+  "menuEditImage": "Edit…",
+  "@menuEditImage": {
+    "description": "macOS menu bar: menuEditImage."
+  },
+  "menuFirstImage": "First Image",
+  "@menuFirstImage": {
+    "description": "macOS menu bar: menuFirstImage."
+  },
+  "menuLastImage": "Last Image",
+  "@menuLastImage": {
+    "description": "macOS menu bar: menuLastImage."
+  },
+  "menuZoomToFit": "Zoom to Fit",
+  "@menuZoomToFit": {
+    "description": "macOS menu bar: menuZoomToFit."
   }
 }

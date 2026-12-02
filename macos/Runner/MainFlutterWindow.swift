@@ -36,10 +36,32 @@ class MainFlutterWindow: NSWindow {
     self.contentView?.wantsLayer = true
     self.contentView?.layer?.backgroundColor = NSColor.clear.cgColor
 
+    installVibrancy()
+
     RegisterGeneratedPlugins(registry: flutterViewController)
     configureFileOpenChannelIfNeeded(with: flutterViewController)
 
     super.awakeFromNib()
+  }
+
+  /// Blurs the desktop behind the transparent Flutter view, like native Mac
+  /// apps. The effect view sits under the content view in the window frame,
+  /// so Flutter keeps drawing its own (translucent) backdrop on top. It
+  /// resizes with the frame, so full screen has no see-through gap.
+  private func installVibrancy() {
+    // The theme is dark only.
+    self.appearance = NSAppearance(named: .darkAqua)
+
+    guard let contentView = self.contentView,
+          let frameView = contentView.superview else {
+      return
+    }
+    let effectView = NSVisualEffectView(frame: contentView.frame)
+    effectView.autoresizingMask = [.width, .height]
+    effectView.blendingMode = .behindWindow
+    effectView.material = .underWindowBackground
+    effectView.state = .followsWindowActiveState
+    frameView.addSubview(effectView, positioned: .below, relativeTo: contentView)
   }
 
   func configureFileOpenChannelIfNeeded(

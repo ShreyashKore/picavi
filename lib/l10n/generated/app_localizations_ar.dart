@@ -1484,4 +1484,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get peopleNo => 'لا';
+
+  @override
+  String get menuFile => 'ملف';
+
+  @override
+  String get menuEdit => 'تحرير';
+
+  @override
+  String get menuView => 'عرض';
+
+  @override
+  String get menuImage => 'صورة';
+
+  @override
+  String get menuGo => 'انتقال';
+
+  @override
+  String get menuWindow => 'نافذة';
+
+  @override
+  String get menuHelp => 'مساعدة';
+
+  @override
+  String get menuSettings => 'الإعدادات…';
+
+  @override
+  String get menuOpen => 'فتح…';
+
+  @override
+  String get menuCopy => 'نسخ';
+
+  @override
+  String get menuSelectAll => 'تحديد الكل';
+
+  @override
+  String get menuCloseWindow => 'إغلاق النافذة';
+
+  @override
+  String get menuEditImage => 'تحرير…';
+
+  @override
+  String get menuFirstImage => 'الصورة الأولى';
+
+  @override
+  String get menuLastImage => 'الصورة الأخيرة';
+
+  @override
+  String get menuZoomToFit => 'ملاءمة النافذة';
 }

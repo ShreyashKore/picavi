@@ -23,24 +23,50 @@ class _ShortcutEntry {
 
 /// Keep in sync with `_ViewerScreenState._handleKeyEvent`.
 List<_ShortcutEntry> _shortcutsForPlatform() {
-  final command = Platform.isMacOS ? '⌘' : 'Ctrl+';
+  final mac = Platform.isMacOS;
+  final command = mac ? '⌘' : 'Ctrl+';
   return <_ShortcutEntry>[
     _ShortcutEntry(['→', '←'], (l10n) => l10n.shortcutNextPrevious),
     _ShortcutEntry(['Home', 'End'], (l10n) => l10n.shortcutFirstLast),
     _ShortcutEntry(['Space'], (l10n) => l10n.shortcutPlayPause),
-    _ShortcutEntry(['+', '−'], (l10n) => l10n.shortcutZoom),
-    _ShortcutEntry(['1'], (l10n) => l10n.shortcutActualSize),
+    _ShortcutEntry([
+      '+',
+      '−',
+      if (mac) '⌘+',
+      if (mac) '⌘−',
+    ], (l10n) => l10n.shortcutZoom),
+    _ShortcutEntry(['1', if (mac) '⌘0'], (l10n) => l10n.shortcutActualSize),
     _ShortcutEntry(['0'], (l10n) => l10n.shortcutFitFill),
-    _ShortcutEntry(['F', 'F11'], (l10n) => l10n.shortcutFullScreen),
-    _ShortcutEntry(['R', '⇧R'], (l10n) => l10n.shortcutRotate),
-    _ShortcutEntry(['I'], (l10n) => l10n.shortcutInfo),
-    _ShortcutEntry(['E'], (l10n) => l10n.shortcutEdit),
+    _ShortcutEntry([
+      'F',
+      'F11',
+      if (mac) '⌃⌘F',
+    ], (l10n) => l10n.shortcutFullScreen),
+    _ShortcutEntry([
+      'R',
+      '⇧R',
+      if (mac) '⌘R',
+      if (mac) '⌘L',
+    ], (l10n) => l10n.shortcutRotate),
+    _ShortcutEntry(['I', if (mac) '⌘I'], (l10n) => l10n.shortcutInfo),
+    _ShortcutEntry(['E', if (mac) '⌘E'], (l10n) => l10n.shortcutEdit),
     _ShortcutEntry(['S'], (l10n) => l10n.shortcutStar),
     _ShortcutEntry(['L'], (l10n) => l10n.shortcutLibrary),
     _ShortcutEntry(['F2'], (l10n) => l10n.shortcutRename),
     _ShortcutEntry([
       Platform.isMacOS ? '⌫' : 'Delete',
+      if (mac) '⌘⌫',
     ], (l10n) => l10n.shortcutTrash(trashNameFor(l10n))),
+    if (Platform.isMacOS) ...[
+      _ShortcutEntry(['⌘O'], (l10n) => l10n.menuOpen),
+      _ShortcutEntry(['⌘,'], (l10n) => l10n.menuSettings),
+      _ShortcutEntry(['⌘⇧L'], (l10n) => l10n.libraryTitle),
+      _ShortcutEntry(['⌘9'], (l10n) => l10n.menuZoomToFit),
+      _ShortcutEntry(['⌘⇧R'], (l10n) => revealLabelFor(l10n)),
+      _ShortcutEntry(['⌘⇧E'], (l10n) => l10n.exportAction(1)),
+      _ShortcutEntry(['⌘P'], (l10n) => l10n.printAction(1)),
+      _ShortcutEntry(['⌘W'], (l10n) => l10n.menuCloseWindow),
+    ],
     _ShortcutEntry(['${command}C'], (l10n) => l10n.shortcutCopyImage),
     _ShortcutEntry(['${command}A'], (l10n) => l10n.shortcutSelectAll),
     _ShortcutEntry(

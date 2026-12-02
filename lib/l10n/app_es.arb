@@ -371,5 +371,21 @@
   "peopleForgetMessage": "Sus caras vuelven a Caras sin nombre. Las fotos no cambian.",
   "peopleIsThis": "¿Es {name}?",
   "peopleYes": "Sí",
-  "peopleNo": "No"
+  "peopleNo": "No",
+  "menuFile": "Archivo",
+  "menuEdit": "Edición",
+  "menuView": "Visualización",
+  "menuImage": "Imagen",
+  "menuGo": "Ir",
+  "menuWindow": "Ventana",
+  "menuHelp": "Ayuda",
+  "menuSettings": "Ajustes…",
+  "menuOpen": "Abrir…",
+  "menuCopy": "Copiar",
+  "menuSelectAll": "Seleccionar todo",
+  "menuCloseWindow": "Cerrar ventana",
+  "menuEditImage": "Editar…",
+  "menuFirstImage": "Primera imagen",
+  "menuLastImage": "Última imagen",
+  "menuZoomToFit": "Ajustar al tamaño de la ventana"
 }

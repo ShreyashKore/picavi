@@ -176,7 +176,11 @@ system tools from `DesktopFileOperationsService` (paths passed via env/args).
 Per-platform "open with" registration: macOS declares image document types in
 `Info.plist`; Linux ships `linux/oiv.desktop.in`; Windows registers an "Open with"
 target. Window chrome (hidden title bar, transparent background, sizing) is set up
-in `main.dart` via `window_manager` + `screen_retriever`.
+in `main.dart` via `window_manager` + `screen_retriever`; the window's size and
+position are remembered between launches (`WindowBoundsService`, fitted back onto a
+connected display). On macOS an `NSVisualEffectView` in `MainFlutterWindow.swift`
+blurs the desktop behind the translucent window, and `ViewerMenuBar`
+(`PlatformMenuBar`) provides the native menu bar — it owns the ⌘ shortcuts there.
 
 If you change channel method names or payloads, update **both** the Dart service
 and the Swift side together.
@@ -194,7 +198,8 @@ or a service, add or extend a fake and assert on the resulting `ViewerState`.
 - `lib/l10n/generated/` and other generated Flutter files are not hand-editable.
 - Zoom/pan is the custom [InteractiveImageViewer](lib/viewer/presentation/widgets/interactive_image_viewer.dart)
   (there is no `photo_view` dependency).
-- Viewer keyboard shortcuts live in `ViewerScreen._shortcutActionFor`; keep the
-  list in [keyboard_shortcuts_dialog.dart](lib/viewer/presentation/widgets/keyboard_shortcuts_dialog.dart) in sync.
+- Viewer keyboard shortcuts live in `ViewerScreen._shortcutActionFor`; on macOS the
+  ⌘ shortcuts live in the menu bar ([viewer_menu_bar.dart](lib/viewer/presentation/widgets/viewer_menu_bar.dart)).
+  Keep the list in [keyboard_shortcuts_dialog.dart](lib/viewer/presentation/widgets/keyboard_shortcuts_dialog.dart) in sync.
 - Only the dark theme exists — there is no light theme.
 - `AppImage` handles both raster images and SVGs; use it instead of raw `Image`.

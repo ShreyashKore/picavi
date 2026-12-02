@@ -4,6 +4,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'app.dart';
 import 'core/services/app_preferences_service.dart';
+import 'core/services/window_bounds_service.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,20 +18,47 @@ Future<void> main(List<String> args) async {
     }
   }
 
+  final windowBoundsService = WindowBoundsService();
+  final restoredBounds = await _resolveRestoredBounds(windowBoundsService);
   final windowOptions = WindowOptions(
-    size: await _resolveInitialWindowSize(),
-    center: true,
+    size: restoredBounds?.size ?? await _resolveInitialWindowSize(),
+    center: restoredBounds == null,
     backgroundColor: Colors.transparent,
     titleBarStyle: TitleBarStyle.hidden,
   );
 
   windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.center();
+    if (restoredBounds != null) {
+      await windowManager.setBounds(restoredBounds);
+    } else {
+      await windowManager.center();
+    }
     await windowManager.show();
     await windowManager.focus();
+    WindowBoundsPersister(windowBoundsService).attach();
   });
 
   runApp(OivApp(initialArguments: initialArguments));
+}
+
+/// Returns the window bounds saved on the last run, fitted to the displays
+/// that are connected now, or null to fall back to the default size.
+Future<Rect?> _resolveRestoredBounds(WindowBoundsService service) async {
+  final saved = await service.loadBounds();
+  if (saved == null) {
+    return null;
+  }
+  try {
+    final displays = await screenRetriever.getAllDisplays();
+    final visibleAreas = [
+      for (final display in displays)
+        (display.visiblePosition ?? Offset.zero) &
+            (display.visibleSize ?? display.size),
+    ];
+    return WindowBoundsService.fitToDisplays(saved, visibleAreas);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Returns the preferred window size, clamped so it never exceeds the visible

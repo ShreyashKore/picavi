@@ -1493,4 +1493,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get peopleNo => 'No';
+
+  @override
+  String get menuFile => 'Archivo';
+
+  @override
+  String get menuEdit => 'Edición';
+
+  @override
+  String get menuView => 'Visualización';
+
+  @override
+  String get menuImage => 'Imagen';
+
+  @override
+  String get menuGo => 'Ir';
+
+  @override
+  String get menuWindow => 'Ventana';
+
+  @override
+  String get menuHelp => 'Ayuda';
+
+  @override
+  String get menuSettings => 'Ajustes…';
+
+  @override
+  String get menuOpen => 'Abrir…';
+
+  @override
+  String get menuCopy => 'Copiar';
+
+  @override
+  String get menuSelectAll => 'Seleccionar todo';
+
+  @override
+  String get menuCloseWindow => 'Cerrar ventana';
+
+  @override
+  String get menuEditImage => 'Editar…';
+
+  @override
+  String get menuFirstImage => 'Primera imagen';
+
+  @override
+  String get menuLastImage => 'Última imagen';
+
+  @override
+  String get menuZoomToFit => 'Ajustar al tamaño de la ventana';
 }

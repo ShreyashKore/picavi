@@ -2271,6 +2271,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No'**
   String get peopleNo;
+
+  /// macOS menu bar: menuFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get menuFile;
+
+  /// macOS menu bar: menuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get menuEdit;
+
+  /// macOS menu bar: menuView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get menuView;
+
+  /// macOS menu bar: menuImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get menuImage;
+
+  /// macOS menu bar: menuGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get menuGo;
+
+  /// macOS menu bar: menuWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get menuWindow;
+
+  /// macOS menu bar: menuHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get menuHelp;
+
+  /// macOS menu bar: menuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings…'**
+  String get menuSettings;
+
+  /// macOS menu bar: menuOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open…'**
+  String get menuOpen;
+
+  /// macOS menu bar: menuCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get menuCopy;
+
+  /// macOS menu bar: menuSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get menuSelectAll;
+
+  /// macOS menu bar: menuCloseWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Window'**
+  String get menuCloseWindow;
+
+  /// macOS menu bar: menuEditImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit…'**
+  String get menuEditImage;
+
+  /// macOS menu bar: menuFirstImage.
+  ///
+  /// In en, this message translates to:
+  /// **'First Image'**
+  String get menuFirstImage;
+
+  /// macOS menu bar: menuLastImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Image'**
+  String get menuLastImage;
+
+  /// macOS menu bar: menuZoomToFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom to Fit'**
+  String get menuZoomToFit;
 }
 
 class _AppLocalizationsDelegate

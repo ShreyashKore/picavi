@@ -1430,4 +1430,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get peopleNo => '不是';
+
+  @override
+  String get menuFile => '文件';
+
+  @override
+  String get menuEdit => '编辑';
+
+  @override
+  String get menuView => '显示';
+
+  @override
+  String get menuImage => '图像';
+
+  @override
+  String get menuGo => '前往';
+
+  @override
+  String get menuWindow => '窗口';
+
+  @override
+  String get menuHelp => '帮助';
+
+  @override
+  String get menuSettings => '设置…';
+
+  @override
+  String get menuOpen => '打开…';
+
+  @override
+  String get menuCopy => '拷贝';
+
+  @override
+  String get menuSelectAll => '全选';
+
+  @override
+  String get menuCloseWindow => '关闭窗口';
+
+  @override
+  String get menuEditImage => '编辑…';
+
+  @override
+  String get menuFirstImage => '第一张图像';
+
+  @override
+  String get menuLastImage => '最后一张图像';
+
+  @override
+  String get menuZoomToFit => '适合窗口大小';
 }

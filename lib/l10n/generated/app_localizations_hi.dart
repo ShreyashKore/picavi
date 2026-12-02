@@ -1484,4 +1484,52 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get peopleNo => 'नहीं';
+
+  @override
+  String get menuFile => 'फ़ाइल';
+
+  @override
+  String get menuEdit => 'संपादित करें';
+
+  @override
+  String get menuView => 'देखें';
+
+  @override
+  String get menuImage => 'छवि';
+
+  @override
+  String get menuGo => 'जाएँ';
+
+  @override
+  String get menuWindow => 'विंडो';
+
+  @override
+  String get menuHelp => 'सहायता';
+
+  @override
+  String get menuSettings => 'सेटिंग…';
+
+  @override
+  String get menuOpen => 'खोलें…';
+
+  @override
+  String get menuCopy => 'कॉपी करें';
+
+  @override
+  String get menuSelectAll => 'सभी चुनें';
+
+  @override
+  String get menuCloseWindow => 'विंडो बंद करें';
+
+  @override
+  String get menuEditImage => 'संपादित करें…';
+
+  @override
+  String get menuFirstImage => 'पहली छवि';
+
+  @override
+  String get menuLastImage => 'आखिरी छवि';
+
+  @override
+  String get menuZoomToFit => 'विंडो में फ़िट करें';
 }

@@ -371,5 +371,21 @@
   "peopleForgetMessage": "त्यांचे चेहरे निनावी चेहऱ्यांमध्ये परत जातील. फोटो बदलत नाहीत.",
   "peopleIsThis": "हे {name} आहे का?",
   "peopleYes": "हो",
-  "peopleNo": "नाही"
+  "peopleNo": "नाही",
+  "menuFile": "फाइल",
+  "menuEdit": "संपादन",
+  "menuView": "पहा",
+  "menuImage": "प्रतिमा",
+  "menuGo": "जा",
+  "menuWindow": "विंडो",
+  "menuHelp": "मदत",
+  "menuSettings": "सेटिंग्ज…",
+  "menuOpen": "उघडा…",
+  "menuCopy": "कॉपी करा",
+  "menuSelectAll": "सर्व निवडा",
+  "menuCloseWindow": "विंडो बंद करा",
+  "menuEditImage": "संपादित करा…",
+  "menuFirstImage": "पहिली प्रतिमा",
+  "menuLastImage": "शेवटची प्रतिमा",
+  "menuZoomToFit": "विंडोमध्ये बसवा"
 }
