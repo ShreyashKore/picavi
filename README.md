@@ -28,15 +28,15 @@ library on your own disk — no account, no uploads, no subscription.
 
 ## Download
 
-Get the latest build from the **[Releases page](https://github.com/ShreyashKore/picavi/releases)**.
-Picavi is in alpha, so expect rough edges and please
-[report what you find](https://github.com/ShreyashKore/picavi/issues).
+Get the latest version from the **[Releases page](https://github.com/ShreyashKore/picavi/releases/latest)**,
+or download directly below. Found a bug?
+[Report it](https://github.com/ShreyashKore/picavi/issues).
 
 | Platform | File | First launch |
 |---|---|---|
-| **macOS** 12 or later | `picavi-macos.dmg` | Not notarised yet: open it once, then allow it in **System Settings → Privacy & Security → Open Anyway** |
-| **Windows** | `picavi-windows-setup.exe` | Not signed yet: in SmartScreen choose **More info → Run anyway** |
-| **Linux** (Ubuntu 22.04+, Debian 12+) | `picavi-linux.deb` | `sudo apt install ./picavi-linux.deb` |
+| **macOS** 12 or later | [`picavi-macos.dmg`](https://github.com/ShreyashKore/picavi/releases/latest/download/picavi-macos.dmg) | Not notarised yet: open it once, then allow it in **System Settings → Privacy & Security → Open Anyway** |
+| **Windows** | [`picavi-windows-setup.exe`](https://github.com/ShreyashKore/picavi/releases/latest/download/picavi-windows-setup.exe) | Not signed yet: in SmartScreen choose **More info → Run anyway** |
+| **Linux** (Ubuntu 22.04+, Debian 12+) | [`picavi-linux.deb`](https://github.com/ShreyashKore/picavi/releases/latest/download/picavi-linux.deb) | `sudo apt install ./picavi-linux.deb` |
 
 ## Features
 
