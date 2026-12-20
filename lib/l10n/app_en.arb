@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
-  "appTitle": "Picavi",
-  "emptyStateTitle": "Picavi",
+  "appTitle": "Picasa++",
+  "emptyStateTitle": "Picasa++",
   "emptyStateDescription": "Lightweight, No frills image viewer.",
   "openImage": "Open image",
   "tipsText": "Tips: drag with the mouse or trackpad to pan, pinch or scroll to zoom, and use ← / → to move through the folder.",
@@ -22,11 +22,11 @@
   "folderAccessRequestFailed": "Folder access could not be requested. Showing only the selected image.",
   "nativeOpenViewerPrompt": "Open viewer",
   "nativeGrantFolderAccessPrompt": "Grant folder access",
-  "nativeGrantFolderAccessMessage": "Allow Picavi to read sibling images in this folder.",
+  "nativeGrantFolderAccessMessage": "Allow Picasa++ to read sibling images in this folder.",
   "settingsTitle": "Settings",
   "defaultViewerTitle": "Default viewer",
   "restoreLastOpenedImageTitle": "Restore last opened image on launch",
-  "restoreLastOpenedImageDescription": "Reopen the last viewed image, or its folder if the image is no longer available, when Picavi starts without an explicit file.",
+  "restoreLastOpenedImageDescription": "Reopen the last viewed image, or its folder if the image is no longer available, when Picasa++ starts without an explicit file.",
   "showRecentFoldersTitle": "Show recent folders on launch",
   "showRecentFoldersDescription": "List recently opened folders with image previews on the start screen.",
   "recentFoldersTitle": "Recent folders",
@@ -42,17 +42,17 @@
   "versionTitle": "Version",
   "defaultViewerActionSet": "Set default viewer",
   "defaultViewerActionOpenSystemSettings": "Open default apps settings",
-  "defaultViewerPromptTitle": "Make Picavi your default image viewer?",
-  "defaultViewerPromptMessage": "You can open images in Picavi directly from Finder, File Explorer, or your file manager. You can change this later from Settings.",
+  "defaultViewerPromptTitle": "Make Picasa++ your default image viewer?",
+  "defaultViewerPromptMessage": "You can open images in Picasa++ directly from Finder, File Explorer, or your file manager. You can change this later from Settings.",
   "notNowLabel": "Not now",
-  "defaultViewerHintTitle": "Picavi is not the default image viewer.",
+  "defaultViewerHintTitle": "Picasa++ is not the default image viewer.",
   "defaultViewerChecking": "Checking…",
-  "defaultViewerStatusDefault": "Picavi is currently your default image viewer for supported formats.",
-  "defaultViewerStatusNotDefault": "Picavi is not your default image viewer yet.",
+  "defaultViewerStatusDefault": "Picasa++ is currently your default image viewer for supported formats.",
+  "defaultViewerStatusNotDefault": "Picasa++ is not your default image viewer yet.",
   "defaultViewerGuidedHelp": "Your operating system will guide you through the remaining steps.",
-  "defaultViewerSetSuccess": "Picavi is now the default image viewer for supported formats.",
+  "defaultViewerSetSuccess": "Picasa++ is now the default image viewer for supported formats.",
   "defaultViewerFlowOpened": "System default-app settings were opened.",
-  "defaultViewerSetFailed": "Picavi couldn't be set as the default viewer automatically.",
+  "defaultViewerSetFailed": "Picasa++ couldn't be set as the default viewer automatically.",
   "defaultViewerUnsupported": "Default viewer setup is not available on this platform.",
   "zoomOutTooltip": "Zoom out",
   "@zoomOutTooltip": {
@@ -238,7 +238,7 @@
   "@shortcutHelp": {
     "description": "Shortcut description."
   },
-  "shortcutClose": "Close Picavi",
+  "shortcutClose": "Close Picasa++",
   "@shortcutClose": {
     "description": "Shortcut description."
   },
@@ -786,7 +786,7 @@
   "@editorLoadFailed": {
     "description": "Shown when the editor cannot decode the image."
   },
-  "editorSaveFailed": "Couldn't save your edits in this folder. They'll be lost when you close Picavi.",
+  "editorSaveFailed": "Couldn't save your edits in this folder. They'll be lost when you close Picasa++.",
   "@editorSaveFailed": {
     "description": "Shown when the edits file next to the image cannot be written."
   },
@@ -1099,7 +1099,7 @@
   "@libraryRemoveFolderTitle": {
     "description": "Confirmation title before removing a watched folder."
   },
-  "libraryRemoveFolderMessage": "Picavi will stop showing photos from {path}. Nothing on disk is changed.",
+  "libraryRemoveFolderMessage": "Picasa++ will stop showing photos from {path}. Nothing on disk is changed.",
   "@libraryRemoveFolderMessage": {
     "description": "Explains that removing a folder keeps the files.",
     "placeholders": {
@@ -1148,7 +1148,7 @@
   "@libraryEmptyTitle": {
     "description": "Library empty state title."
   },
-  "libraryEmptyMessage": "Add the folders where you keep photos. Picavi finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.",
+  "libraryEmptyMessage": "Add the folders where you keep photos. Picasa++ finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.",
   "@libraryEmptyMessage": {
     "description": "Library empty state explanation."
   },
@@ -1527,7 +1527,7 @@
   "@printPreparing": {
     "description": "Shown while photos are prepared for printing."
   },
-  "printJobName": "{count, plural, =1{Picavi photo} other{Picavi photos ({count})}}",
+  "printJobName": "{count, plural, =1{Picasa++ photo} other{Picasa++ photos ({count})}}",
   "@printJobName": {
     "description": "Name of the print job shown by the system.",
     "placeholders": {

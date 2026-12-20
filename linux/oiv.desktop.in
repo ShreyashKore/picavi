@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Picavi
+Name=Picasa++
 Comment=Open Image Viewer
 Exec=@BINARY_NAME@ %F
 Icon=@BINARY_NAME@

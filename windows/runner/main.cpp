@@ -12,7 +12,7 @@
 namespace {
 
 constexpr wchar_t kProgId[] = L"Picavi.ImageFile";
-constexpr wchar_t kFriendlyName[] = L"Picavi Image Viewer";
+constexpr wchar_t kFriendlyName[] = L"Picasa++ Image Viewer";
 constexpr std::array<const wchar_t*, 8> kSupportedExtensions = {
     L".bmp", L".gif", L".ico", L".jpeg", L".jpg", L".png", L".svg",
     L".webp"};
@@ -102,7 +102,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"Picavi", origin, size)) {
+  if (!window.Create(L"Picasa++", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

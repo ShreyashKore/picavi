@@ -9,10 +9,10 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'Picavi';
+  String get appTitle => 'Picasa++';
 
   @override
-  String get emptyStateTitle => 'Picavi';
+  String get emptyStateTitle => 'Picasa++';
 
   @override
   String get emptyStateDescription => 'हल्का और बिना झंझट वाला इमेज व्यूअर।';
@@ -48,7 +48,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nativeGrantFolderAccessMessage =>
-      'Picavi को इस फ़ोल्डर की अन्य छवियाँ पढ़ने की अनुमति दें।';
+      'Picasa++ को इस फ़ोल्डर की अन्य छवियाँ पढ़ने की अनुमति दें।';
 
   @override
   String get settingsTitle => 'सेटिंग्स';
@@ -62,7 +62,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restoreLastOpenedImageDescription =>
-      'जब Picavi बिना किसी स्पष्ट फ़ाइल के शुरू हो, तो आख़िरी देखी गई छवि खोलें; अगर वह उपलब्ध न हो तो उसका फ़ोल्डर खोलें।';
+      'जब Picasa++ बिना किसी स्पष्ट फ़ाइल के शुरू हो, तो आख़िरी देखी गई छवि खोलें; अगर वह उपलब्ध न हो तो उसका फ़ोल्डर खोलें।';
 
   @override
   String get showRecentFoldersTitle => 'लॉन्च पर हाल के फ़ोल्डर दिखाएं';
@@ -101,28 +101,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get defaultViewerPromptTitle =>
-      'क्या आप Picavi को अपना डिफ़ॉल्ट इमेज व्यूअर बनाना चाहते हैं?';
+      'क्या आप Picasa++ को अपना डिफ़ॉल्ट इमेज व्यूअर बनाना चाहते हैं?';
 
   @override
   String get defaultViewerPromptMessage =>
-      'आप Finder, File Explorer या अपने फ़ाइल मैनेजर से सीधे Picavi में छवियाँ खोल सकते हैं। आप इसे बाद में सेटिंग्स से बदल सकते हैं।';
+      'आप Finder, File Explorer या अपने फ़ाइल मैनेजर से सीधे Picasa++ में छवियाँ खोल सकते हैं। आप इसे बाद में सेटिंग्स से बदल सकते हैं।';
 
   @override
   String get notNowLabel => 'अभी नहीं';
 
   @override
-  String get defaultViewerHintTitle => 'Picavi डिफ़ॉल्ट इमेज व्यूअर नहीं है।';
+  String get defaultViewerHintTitle => 'Picasa++ डिफ़ॉल्ट इमेज व्यूअर नहीं है।';
 
   @override
   String get defaultViewerChecking => 'जाँचा जा रहा है…';
 
   @override
   String get defaultViewerStatusDefault =>
-      'समर्थित फ़ॉर्मैट्स के लिए Picavi इस समय आपका डिफ़ॉल्ट इमेज व्यूअर है।';
+      'समर्थित फ़ॉर्मैट्स के लिए Picasa++ इस समय आपका डिफ़ॉल्ट इमेज व्यूअर है।';
 
   @override
   String get defaultViewerStatusNotDefault =>
-      'Picavi अभी तक आपका डिफ़ॉल्ट इमेज व्यूअर नहीं है।';
+      'Picasa++ अभी तक आपका डिफ़ॉल्ट इमेज व्यूअर नहीं है।';
 
   @override
   String get defaultViewerGuidedHelp =>
@@ -130,7 +130,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get defaultViewerSetSuccess =>
-      'समर्थित फ़ॉर्मैट्स के लिए Picavi अब डिफ़ॉल्ट इमेज व्यूअर है।';
+      'समर्थित फ़ॉर्मैट्स के लिए Picasa++ अब डिफ़ॉल्ट इमेज व्यूअर है।';
 
   @override
   String get defaultViewerFlowOpened =>
@@ -138,7 +138,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get defaultViewerSetFailed =>
-      'Picavi को अपने-आप डिफ़ॉल्ट व्यूअर के रूप में सेट नहीं किया जा सका।';
+      'Picasa++ को अपने-आप डिफ़ॉल्ट व्यूअर के रूप में सेट नहीं किया जा सका।';
 
   @override
   String get defaultViewerUnsupported =>
@@ -279,7 +279,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shortcutHelp => 'कीबोर्ड शॉर्टकट दिखाएँ';
 
   @override
-  String get shortcutClose => 'Picavi बंद करें';
+  String get shortcutClose => 'Picasa++ बंद करें';
 
   @override
   String get closeLabel => 'बंद करें';
@@ -728,7 +728,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get editorSaveFailed =>
-      'इस फ़ोल्डर में आपके संपादन सहेजे नहीं जा सके। Picavi बंद करने पर वे खो जाएँगे।';
+      'इस फ़ोल्डर में आपके संपादन सहेजे नहीं जा सके। Picasa++ बंद करने पर वे खो जाएँगे।';
 
   @override
   String editorExported(String name) {
@@ -1009,7 +1009,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String libraryRemoveFolderMessage(String path) {
-    return 'Picavi $path की फ़ोटो दिखाना बंद कर देगा। डिस्क पर कुछ नहीं बदलेगा।';
+    return 'Picasa++ $path की फ़ोटो दिखाना बंद कर देगा। डिस्क पर कुछ नहीं बदलेगा।';
   }
 
   @override
@@ -1044,7 +1044,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get libraryEmptyMessage =>
-      'वे फ़ोल्डर जोड़ें जिनमें आप फ़ोटो रखते हैं। Picavi उनमें हर फ़ोटो ढूँढकर महीने के अनुसार लगाता है और सूची अपडेट रखता है। आपकी फ़ाइलें जहाँ हैं वहीं रहती हैं।';
+      'वे फ़ोल्डर जोड़ें जिनमें आप फ़ोटो रखते हैं। Picasa++ उनमें हर फ़ोटो ढूँढकर महीने के अनुसार लगाता है और सूची अपडेट रखता है। आपकी फ़ाइलें जहाँ हैं वहीं रहती हैं।';
 
   @override
   String libraryScanning(int count) {
@@ -1337,8 +1337,8 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Picavi फ़ोटो ($count)',
-      one: 'Picavi फ़ोटो',
+      other: 'Picasa++ फ़ोटो ($count)',
+      one: 'Picasa++ फ़ोटो',
     );
     return '$_temp0';
   }

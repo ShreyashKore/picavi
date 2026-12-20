@@ -9,10 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'Picavi';
+  String get appTitle => 'Picasa++';
 
   @override
-  String get emptyStateTitle => 'Picavi';
+  String get emptyStateTitle => 'Picasa++';
 
   @override
   String get emptyStateDescription => 'عارض صور خفيف وبسيط بلا تعقيد.';
@@ -48,7 +48,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nativeGrantFolderAccessMessage =>
-      'اسمح لـ Picavi بقراءة الصور المجاورة داخل هذا المجلد.';
+      'اسمح لـ Picasa++ بقراءة الصور المجاورة داخل هذا المجلد.';
 
   @override
   String get settingsTitle => 'الإعدادات';
@@ -62,7 +62,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restoreLastOpenedImageDescription =>
-      'أعد فتح آخر صورة تمت مشاهدتها، أو مجلدها إذا لم تعد الصورة متاحة، عندما يبدأ Picavi بدون ملف محدد صراحةً.';
+      'أعد فتح آخر صورة تمت مشاهدتها، أو مجلدها إذا لم تعد الصورة متاحة، عندما يبدأ Picasa++ بدون ملف محدد صراحةً.';
 
   @override
   String get showRecentFoldersTitle => 'إظهار المجلدات الأخيرة عند التشغيل';
@@ -101,28 +101,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get defaultViewerPromptTitle =>
-      'هل تريد جعل Picavi عارض الصور الافتراضي؟';
+      'هل تريد جعل Picasa++ عارض الصور الافتراضي؟';
 
   @override
   String get defaultViewerPromptMessage =>
-      'يمكنك فتح الصور في Picavi مباشرةً من Finder أو File Explorer أو مدير الملفات لديك. ويمكنك تغيير ذلك لاحقًا من الإعدادات.';
+      'يمكنك فتح الصور في Picasa++ مباشرةً من Finder أو File Explorer أو مدير الملفات لديك. ويمكنك تغيير ذلك لاحقًا من الإعدادات.';
 
   @override
   String get notNowLabel => 'ليس الآن';
 
   @override
-  String get defaultViewerHintTitle => 'Picavi ليس عارض الصور الافتراضي.';
+  String get defaultViewerHintTitle => 'Picasa++ ليس عارض الصور الافتراضي.';
 
   @override
   String get defaultViewerChecking => 'جارٍ التحقق…';
 
   @override
   String get defaultViewerStatusDefault =>
-      'Picavi هو حاليًا عارض الصور الافتراضي للتنسيقات المدعومة.';
+      'Picasa++ هو حاليًا عارض الصور الافتراضي للتنسيقات المدعومة.';
 
   @override
   String get defaultViewerStatusNotDefault =>
-      'Picavi ليس عارض الصور الافتراضي لديك بعد.';
+      'Picasa++ ليس عارض الصور الافتراضي لديك بعد.';
 
   @override
   String get defaultViewerGuidedHelp =>
@@ -130,7 +130,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get defaultViewerSetSuccess =>
-      'أصبح Picavi الآن عارض الصور الافتراضي للتنسيقات المدعومة.';
+      'أصبح Picasa++ الآن عارض الصور الافتراضي للتنسيقات المدعومة.';
 
   @override
   String get defaultViewerFlowOpened =>
@@ -138,7 +138,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get defaultViewerSetFailed =>
-      'تعذر تعيين Picavi كعارض افتراضي تلقائيًا.';
+      'تعذر تعيين Picasa++ كعارض افتراضي تلقائيًا.';
 
   @override
   String get defaultViewerUnsupported =>
@@ -279,7 +279,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shortcutHelp => 'إظهار اختصارات لوحة المفاتيح';
 
   @override
-  String get shortcutClose => 'إغلاق Picavi';
+  String get shortcutClose => 'إغلاق Picasa++';
 
   @override
   String get closeLabel => 'إغلاق';
@@ -726,7 +726,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editorSaveFailed =>
-      'تعذّر حفظ التعديلات في هذا المجلد. ستُفقد عند إغلاق Picavi.';
+      'تعذّر حفظ التعديلات في هذا المجلد. ستُفقد عند إغلاق Picasa++.';
 
   @override
   String editorExported(String name) {
@@ -1007,7 +1007,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String libraryRemoveFolderMessage(String path) {
-    return 'سيتوقف Picavi عن عرض الصور من $path. لن يتغير أي شيء على القرص.';
+    return 'سيتوقف Picasa++ عن عرض الصور من $path. لن يتغير أي شيء على القرص.';
   }
 
   @override
@@ -1043,7 +1043,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get libraryEmptyMessage =>
-      'أضف المجلدات التي تحفظ فيها صورك. يعثر Picavi على كل الصور فيها ويرتبها حسب الشهر ويُبقي القائمة محدّثة. تبقى ملفاتك في مكانها.';
+      'أضف المجلدات التي تحفظ فيها صورك. يعثر Picasa++ على كل الصور فيها ويرتبها حسب الشهر ويُبقي القائمة محدّثة. تبقى ملفاتك في مكانها.';
 
   @override
   String libraryScanning(int count) {
@@ -1337,8 +1337,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'صور Picavi ($count)',
-      one: 'صورة Picavi',
+      other: 'صور Picasa++ ($count)',
+      one: 'صورة Picasa++',
     );
     return '$_temp0';
   }

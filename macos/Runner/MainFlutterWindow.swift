@@ -164,7 +164,7 @@ class MainFlutterWindow: NSWindow {
     panel.canChooseDirectories = true
     panel.allowsMultipleSelection = false
     panel.prompt = stringValue(forKey: "prompt", arguments: arguments) ?? "Grant folder access"
-    panel.message = stringValue(forKey: "message", arguments: arguments) ?? "Allow Picavi to read sibling images in this folder."
+    panel.message = stringValue(forKey: "message", arguments: arguments) ?? "Allow Picasa++ to read sibling images in this folder."
     panel.directoryURL = directoryURL(from: arguments)
 
     present(panel: panel) { [weak self] response in

@@ -9,10 +9,10 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Picavi';
+  String get appTitle => 'Picasa++';
 
   @override
-  String get emptyStateTitle => 'Picavi';
+  String get emptyStateTitle => 'Picasa++';
 
   @override
   String get emptyStateDescription => '轻量、简洁、不花哨的图片查看器。';
@@ -44,7 +44,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativeGrantFolderAccessPrompt => '授予文件夹访问权限';
 
   @override
-  String get nativeGrantFolderAccessMessage => '允许 Picavi 读取此文件夹中的同级图片。';
+  String get nativeGrantFolderAccessMessage => '允许 Picasa++ 读取此文件夹中的同级图片。';
 
   @override
   String get settingsTitle => '设置';
@@ -57,7 +57,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restoreLastOpenedImageDescription =>
-      '当 Picavi 在没有明确指定文件的情况下启动时，重新打开上次查看的图片；如果该图片已不存在，则打开其所在文件夹。';
+      '当 Picasa++ 在没有明确指定文件的情况下启动时，重新打开上次查看的图片；如果该图片已不存在，则打开其所在文件夹。';
 
   @override
   String get showRecentFoldersTitle => '启动时显示最近的文件夹';
@@ -93,38 +93,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get defaultViewerActionOpenSystemSettings => '打开默认应用设置';
 
   @override
-  String get defaultViewerPromptTitle => '要将 Picavi 设为默认图片查看器吗？';
+  String get defaultViewerPromptTitle => '要将 Picasa++ 设为默认图片查看器吗？';
 
   @override
   String get defaultViewerPromptMessage =>
-      '你可以直接从 Finder、文件资源管理器或文件管理器中用 Picavi 打开图片。你也可以稍后在“设置”中更改此项。';
+      '你可以直接从 Finder、文件资源管理器或文件管理器中用 Picasa++ 打开图片。你也可以稍后在“设置”中更改此项。';
 
   @override
   String get notNowLabel => '暂不';
 
   @override
-  String get defaultViewerHintTitle => 'Picavi 不是默认图片查看器。';
+  String get defaultViewerHintTitle => 'Picasa++ 不是默认图片查看器。';
 
   @override
   String get defaultViewerChecking => '正在检查…';
 
   @override
-  String get defaultViewerStatusDefault => '对于受支持的格式，Picavi 当前是你的默认图片查看器。';
+  String get defaultViewerStatusDefault => '对于受支持的格式，Picasa++ 当前是你的默认图片查看器。';
 
   @override
-  String get defaultViewerStatusNotDefault => 'Picavi 还不是你的默认图片查看器。';
+  String get defaultViewerStatusNotDefault => 'Picasa++ 还不是你的默认图片查看器。';
 
   @override
   String get defaultViewerGuidedHelp => '你的操作系统会引导你完成剩余步骤。';
 
   @override
-  String get defaultViewerSetSuccess => '对于受支持的格式，Picavi 现在已是默认图片查看器。';
+  String get defaultViewerSetSuccess => '对于受支持的格式，Picasa++ 现在已是默认图片查看器。';
 
   @override
   String get defaultViewerFlowOpened => '系统默认应用设置已打开。';
 
   @override
-  String get defaultViewerSetFailed => '无法自动将 Picavi 设为默认查看器。';
+  String get defaultViewerSetFailed => '无法自动将 Picasa++ 设为默认查看器。';
 
   @override
   String get defaultViewerUnsupported => '此平台不支持默认查看器设置。';
@@ -264,7 +264,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcutHelp => '显示键盘快捷键';
 
   @override
-  String get shortcutClose => '关闭 Picavi';
+  String get shortcutClose => '关闭 Picasa++';
 
   @override
   String get closeLabel => '关闭';
@@ -698,7 +698,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get editorLoadFailed => '无法打开此图片进行编辑。';
 
   @override
-  String get editorSaveFailed => '无法在此文件夹中保存编辑。关闭 Picavi 后编辑将丢失。';
+  String get editorSaveFailed => '无法在此文件夹中保存编辑。关闭 Picasa++ 后编辑将丢失。';
 
   @override
   String editorExported(String name) {
@@ -976,7 +976,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String libraryRemoveFolderMessage(String path) {
-    return 'Picavi 将不再显示 $path 中的照片。磁盘上的内容不会改变。';
+    return 'Picasa++ 将不再显示 $path 中的照片。磁盘上的内容不会改变。';
   }
 
   @override
@@ -1011,7 +1011,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryEmptyMessage =>
-      '添加你存放照片的文件夹。Picavi 会找到其中的所有照片，按月份排列，并保持列表最新。你的文件保留在原处。';
+      '添加你存放照片的文件夹。Picasa++ 会找到其中的所有照片，按月份排列，并保持列表最新。你的文件保留在原处。';
 
   @override
   String libraryScanning(int count) {
@@ -1291,7 +1291,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Picavi 照片（$count）',
+      other: 'Picasa++ 照片（$count）',
     );
     return '$_temp0';
   }

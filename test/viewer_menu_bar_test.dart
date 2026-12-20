@@ -65,7 +65,7 @@ void main() {
     await pumpMenu(tester, const ViewerMenuActions());
 
     expect(delegate.menus.map((menu) => menu.label), [
-      'Picavi',
+      'Picasa++',
       'File',
       'Edit',
       'View',

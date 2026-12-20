@@ -109,13 +109,13 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Picavi'**
+  /// **'Picasa++'**
   String get appTitle;
 
   /// No description provided for @emptyStateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Picavi'**
+  /// **'Picasa++'**
   String get emptyStateTitle;
 
   /// No description provided for @emptyStateDescription.
@@ -175,7 +175,7 @@ abstract class AppLocalizations {
   /// No description provided for @nativeGrantFolderAccessMessage.
   ///
   /// In en, this message translates to:
-  /// **'Allow Picavi to read sibling images in this folder.'**
+  /// **'Allow Picasa++ to read sibling images in this folder.'**
   String get nativeGrantFolderAccessMessage;
 
   /// No description provided for @settingsTitle.
@@ -199,7 +199,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreLastOpenedImageDescription.
   ///
   /// In en, this message translates to:
-  /// **'Reopen the last viewed image, or its folder if the image is no longer available, when Picavi starts without an explicit file.'**
+  /// **'Reopen the last viewed image, or its folder if the image is no longer available, when Picasa++ starts without an explicit file.'**
   String get restoreLastOpenedImageDescription;
 
   /// No description provided for @showRecentFoldersTitle.
@@ -253,13 +253,13 @@ abstract class AppLocalizations {
   /// No description provided for @defaultViewerPromptTitle.
   ///
   /// In en, this message translates to:
-  /// **'Make Picavi your default image viewer?'**
+  /// **'Make Picasa++ your default image viewer?'**
   String get defaultViewerPromptTitle;
 
   /// No description provided for @defaultViewerPromptMessage.
   ///
   /// In en, this message translates to:
-  /// **'You can open images in Picavi directly from Finder, File Explorer, or your file manager. You can change this later from Settings.'**
+  /// **'You can open images in Picasa++ directly from Finder, File Explorer, or your file manager. You can change this later from Settings.'**
   String get defaultViewerPromptMessage;
 
   /// No description provided for @notNowLabel.
@@ -271,7 +271,7 @@ abstract class AppLocalizations {
   /// No description provided for @defaultViewerHintTitle.
   ///
   /// In en, this message translates to:
-  /// **'Picavi is not the default image viewer.'**
+  /// **'Picasa++ is not the default image viewer.'**
   String get defaultViewerHintTitle;
 
   /// No description provided for @defaultViewerChecking.
@@ -283,13 +283,13 @@ abstract class AppLocalizations {
   /// No description provided for @defaultViewerStatusDefault.
   ///
   /// In en, this message translates to:
-  /// **'Picavi is currently your default image viewer for supported formats.'**
+  /// **'Picasa++ is currently your default image viewer for supported formats.'**
   String get defaultViewerStatusDefault;
 
   /// No description provided for @defaultViewerStatusNotDefault.
   ///
   /// In en, this message translates to:
-  /// **'Picavi is not your default image viewer yet.'**
+  /// **'Picasa++ is not your default image viewer yet.'**
   String get defaultViewerStatusNotDefault;
 
   /// No description provided for @defaultViewerGuidedHelp.
@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @defaultViewerSetSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Picavi is now the default image viewer for supported formats.'**
+  /// **'Picasa++ is now the default image viewer for supported formats.'**
   String get defaultViewerSetSuccess;
 
   /// No description provided for @defaultViewerFlowOpened.
@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   /// No description provided for @defaultViewerSetFailed.
   ///
   /// In en, this message translates to:
-  /// **'Picavi couldn\'t be set as the default viewer automatically.'**
+  /// **'Picasa++ couldn\'t be set as the default viewer automatically.'**
   String get defaultViewerSetFailed;
 
   /// No description provided for @defaultViewerUnsupported.
@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// Shortcut description.
   ///
   /// In en, this message translates to:
-  /// **'Close Picavi'**
+  /// **'Close Picasa++'**
   String get shortcutClose;
 
   /// Generic close button label.
@@ -1273,7 +1273,7 @@ abstract class AppLocalizations {
   /// Shown when the edits file next to the image cannot be written.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t save your edits in this folder. They\'ll be lost when you close Picavi.'**
+  /// **'Couldn\'t save your edits in this folder. They\'ll be lost when you close Picasa++.'**
   String get editorSaveFailed;
 
   /// Shown after an edited copy was written.
@@ -1615,7 +1615,7 @@ abstract class AppLocalizations {
   /// Explains that removing a folder keeps the files.
   ///
   /// In en, this message translates to:
-  /// **'Picavi will stop showing photos from {path}. Nothing on disk is changed.'**
+  /// **'Picasa++ will stop showing photos from {path}. Nothing on disk is changed.'**
   String libraryRemoveFolderMessage(String path);
 
   /// Menu item that hides a folder from the library.
@@ -1681,7 +1681,7 @@ abstract class AppLocalizations {
   /// Library empty state explanation.
   ///
   /// In en, this message translates to:
-  /// **'Add the folders where you keep photos. Picavi finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.'**
+  /// **'Add the folders where you keep photos. Picasa++ finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.'**
   String get libraryEmptyMessage;
 
   /// Shown while the first scan has found photos but none are listed yet.
@@ -2077,7 +2077,7 @@ abstract class AppLocalizations {
   /// Name of the print job shown by the system.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Picavi photo} other{Picavi photos ({count})}}'**
+  /// **'{count, plural, =1{Picasa++ photo} other{Picasa++ photos ({count})}}'**
   String printJobName(int count);
 
   /// Shown when printing could not start.

@@ -9,10 +9,10 @@ class AppLocalizationsMr extends AppLocalizations {
   AppLocalizationsMr([String locale = 'mr']) : super(locale);
 
   @override
-  String get appTitle => 'Picavi';
+  String get appTitle => 'Picasa++';
 
   @override
-  String get emptyStateTitle => 'Picavi';
+  String get emptyStateTitle => 'Picasa++';
 
   @override
   String get emptyStateDescription =>
@@ -49,7 +49,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get nativeGrantFolderAccessMessage =>
-      'या फोल्डरमधील शेजारील प्रतिमा वाचण्यासाठी Picavi ला परवानगी द्या.';
+      'या फोल्डरमधील शेजारील प्रतिमा वाचण्यासाठी Picasa++ ला परवानगी द्या.';
 
   @override
   String get settingsTitle => 'सेटिंग्ज';
@@ -63,7 +63,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get restoreLastOpenedImageDescription =>
-      'जेव्हा Picavi कोणतीही स्पष्ट फाइल न देता सुरू होते, तेव्हा शेवटची पाहिलेली प्रतिमा पुन्हा उघडा; प्रतिमा उपलब्ध नसेल तर तिचा फोल्डर उघडा.';
+      'जेव्हा Picasa++ कोणतीही स्पष्ट फाइल न देता सुरू होते, तेव्हा शेवटची पाहिलेली प्रतिमा पुन्हा उघडा; प्रतिमा उपलब्ध नसेल तर तिचा फोल्डर उघडा.';
 
   @override
   String get showRecentFoldersTitle => 'सुरू करताना अलीकडील फोल्डर दाखवा';
@@ -102,28 +102,29 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get defaultViewerPromptTitle =>
-      'तुम्हाला Picavi हा तुमचा डीफॉल्ट प्रतिमा दर्शक बनवायचा आहे का?';
+      'तुम्हाला Picasa++ हा तुमचा डीफॉल्ट प्रतिमा दर्शक बनवायचा आहे का?';
 
   @override
   String get defaultViewerPromptMessage =>
-      'तुम्ही Finder, File Explorer किंवा तुमच्या फाइल मॅनेजरमधून थेट Picavi मध्ये प्रतिमा उघडू शकता. हे तुम्ही नंतर सेटिंग्जमधून बदलू शकता.';
+      'तुम्ही Finder, File Explorer किंवा तुमच्या फाइल मॅनेजरमधून थेट Picasa++ मध्ये प्रतिमा उघडू शकता. हे तुम्ही नंतर सेटिंग्जमधून बदलू शकता.';
 
   @override
   String get notNowLabel => 'आत्ता नाही';
 
   @override
-  String get defaultViewerHintTitle => 'Picavi हा डीफॉल्ट प्रतिमा दर्शक नाही.';
+  String get defaultViewerHintTitle =>
+      'Picasa++ हा डीफॉल्ट प्रतिमा दर्शक नाही.';
 
   @override
   String get defaultViewerChecking => 'तपासले जात आहे…';
 
   @override
   String get defaultViewerStatusDefault =>
-      'समर्थित स्वरूपांसाठी Picavi हा सध्या तुमचा डीफॉल्ट प्रतिमा दर्शक आहे.';
+      'समर्थित स्वरूपांसाठी Picasa++ हा सध्या तुमचा डीफॉल्ट प्रतिमा दर्शक आहे.';
 
   @override
   String get defaultViewerStatusNotDefault =>
-      'Picavi अजून तुमचा डीफॉल्ट प्रतिमा दर्शक नाही.';
+      'Picasa++ अजून तुमचा डीफॉल्ट प्रतिमा दर्शक नाही.';
 
   @override
   String get defaultViewerGuidedHelp =>
@@ -131,7 +132,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get defaultViewerSetSuccess =>
-      'समर्थित स्वरूपांसाठी Picavi आता डीफॉल्ट प्रतिमा दर्शक आहे.';
+      'समर्थित स्वरूपांसाठी Picasa++ आता डीफॉल्ट प्रतिमा दर्शक आहे.';
 
   @override
   String get defaultViewerFlowOpened =>
@@ -139,7 +140,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get defaultViewerSetFailed =>
-      'Picavi ला आपोआप डीफॉल्ट दर्शक म्हणून सेट करता आले नाही.';
+      'Picasa++ ला आपोआप डीफॉल्ट दर्शक म्हणून सेट करता आले नाही.';
 
   @override
   String get defaultViewerUnsupported =>
@@ -280,7 +281,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get shortcutHelp => 'कीबोर्ड शॉर्टकट दाखवा';
 
   @override
-  String get shortcutClose => 'Picavi बंद करा';
+  String get shortcutClose => 'Picasa++ बंद करा';
 
   @override
   String get closeLabel => 'बंद करा';
@@ -727,7 +728,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get editorSaveFailed =>
-      'या फोल्डरमध्ये तुमची संपादने जतन करता आली नाहीत. Picavi बंद केल्यावर ती हरवतील.';
+      'या फोल्डरमध्ये तुमची संपादने जतन करता आली नाहीत. Picasa++ बंद केल्यावर ती हरवतील.';
 
   @override
   String editorExported(String name) {
@@ -1008,7 +1009,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String libraryRemoveFolderMessage(String path) {
-    return 'Picavi $path मधील फोटो दाखवणे थांबवेल. डिस्कवर काहीही बदलणार नाही.';
+    return 'Picasa++ $path मधील फोटो दाखवणे थांबवेल. डिस्कवर काहीही बदलणार नाही.';
   }
 
   @override
@@ -1043,7 +1044,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get libraryEmptyMessage =>
-      'तुम्ही फोटो ठेवता ते फोल्डर जोडा. Picavi त्यातील प्रत्येक फोटो शोधून महिन्यानुसार लावतो आणि यादी अद्ययावत ठेवतो. तुमच्या फाइल्स जागेवरच राहतात.';
+      'तुम्ही फोटो ठेवता ते फोल्डर जोडा. Picasa++ त्यातील प्रत्येक फोटो शोधून महिन्यानुसार लावतो आणि यादी अद्ययावत ठेवतो. तुमच्या फाइल्स जागेवरच राहतात.';
 
   @override
   String libraryScanning(int count) {
@@ -1336,8 +1337,8 @@ class AppLocalizationsMr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Picavi फोटो ($count)',
-      one: 'Picavi फोटो',
+      other: 'Picasa++ फोटो ($count)',
+      one: 'Picasa++ फोटो',
     );
     return '$_temp0';
   }

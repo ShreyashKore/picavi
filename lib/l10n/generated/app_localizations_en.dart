@@ -9,10 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Picavi';
+  String get appTitle => 'Picasa++';
 
   @override
-  String get emptyStateTitle => 'Picavi';
+  String get emptyStateTitle => 'Picasa++';
 
   @override
   String get emptyStateDescription => 'Lightweight, No frills image viewer.';
@@ -48,7 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeGrantFolderAccessMessage =>
-      'Allow Picavi to read sibling images in this folder.';
+      'Allow Picasa++ to read sibling images in this folder.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -62,7 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreLastOpenedImageDescription =>
-      'Reopen the last viewed image, or its folder if the image is no longer available, when Picavi starts without an explicit file.';
+      'Reopen the last viewed image, or its folder if the image is no longer available, when Picasa++ starts without an explicit file.';
 
   @override
   String get showRecentFoldersTitle => 'Show recent folders on launch';
@@ -101,29 +101,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultViewerPromptTitle =>
-      'Make Picavi your default image viewer?';
+      'Make Picasa++ your default image viewer?';
 
   @override
   String get defaultViewerPromptMessage =>
-      'You can open images in Picavi directly from Finder, File Explorer, or your file manager. You can change this later from Settings.';
+      'You can open images in Picasa++ directly from Finder, File Explorer, or your file manager. You can change this later from Settings.';
 
   @override
   String get notNowLabel => 'Not now';
 
   @override
   String get defaultViewerHintTitle =>
-      'Picavi is not the default image viewer.';
+      'Picasa++ is not the default image viewer.';
 
   @override
   String get defaultViewerChecking => 'Checking…';
 
   @override
   String get defaultViewerStatusDefault =>
-      'Picavi is currently your default image viewer for supported formats.';
+      'Picasa++ is currently your default image viewer for supported formats.';
 
   @override
   String get defaultViewerStatusNotDefault =>
-      'Picavi is not your default image viewer yet.';
+      'Picasa++ is not your default image viewer yet.';
 
   @override
   String get defaultViewerGuidedHelp =>
@@ -131,7 +131,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultViewerSetSuccess =>
-      'Picavi is now the default image viewer for supported formats.';
+      'Picasa++ is now the default image viewer for supported formats.';
 
   @override
   String get defaultViewerFlowOpened =>
@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultViewerSetFailed =>
-      'Picavi couldn\'t be set as the default viewer automatically.';
+      'Picasa++ couldn\'t be set as the default viewer automatically.';
 
   @override
   String get defaultViewerUnsupported =>
@@ -280,7 +280,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutHelp => 'Show keyboard shortcuts';
 
   @override
-  String get shortcutClose => 'Close Picavi';
+  String get shortcutClose => 'Close Picasa++';
 
   @override
   String get closeLabel => 'Close';
@@ -729,7 +729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editorSaveFailed =>
-      'Couldn\'t save your edits in this folder. They\'ll be lost when you close Picavi.';
+      'Couldn\'t save your edits in this folder. They\'ll be lost when you close Picasa++.';
 
   @override
   String editorExported(String name) {
@@ -1010,7 +1010,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String libraryRemoveFolderMessage(String path) {
-    return 'Picavi will stop showing photos from $path. Nothing on disk is changed.';
+    return 'Picasa++ will stop showing photos from $path. Nothing on disk is changed.';
   }
 
   @override
@@ -1045,7 +1045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryEmptyMessage =>
-      'Add the folders where you keep photos. Picavi finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.';
+      'Add the folders where you keep photos. Picasa++ finds every photo inside them, sorts them by month, and keeps the list up to date. Your files stay where they are.';
 
   @override
   String libraryScanning(int count) {
@@ -1339,8 +1339,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Picavi photos ($count)',
-      one: 'Picavi photo',
+      other: 'Picasa++ photos ($count)',
+      one: 'Picasa++ photo',
     );
     return '$_temp0';
   }

@@ -1,4 +1,4 @@
-title: Picavi
+title: Picasa++
 background-color: "#F5F7FB"
 icon-size: 128
 window:
@@ -6,7 +6,7 @@ window:
     width: 640
     height: 400
 contents:
-  - path: Picavi.app
+  - path: Picasa++.app
     type: file
     x: 180
     y: 220

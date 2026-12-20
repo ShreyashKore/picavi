@@ -90,7 +90,7 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.gyanoba" "\0"
-            VALUE "FileDescription", "Picavi" "\0"
+            VALUE "FileDescription", "Picasa++" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "oiv" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.gyanoba. All rights reserved." "\0"
