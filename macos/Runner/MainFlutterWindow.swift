@@ -45,23 +45,24 @@ class MainFlutterWindow: NSWindow {
   }
 
   /// Blurs the desktop behind the transparent Flutter view, like native Mac
-  /// apps. The effect view sits under the content view in the window frame,
-  /// so Flutter keeps drawing its own (translucent) backdrop on top. It
-  /// resizes with the frame, so full screen has no see-through gap.
+  /// apps. The effect view is the bottom subview of Flutter's own container,
+  /// so Flutter keeps drawing its (translucent) backdrop on top, and it
+  /// resizes with the window, so full screen has no see-through gap.
+  ///
+  /// It must not be a sibling under the content view: macOS 26 hands unhandled
+  /// mouse events to the sibling underneath instead of the view controller, so
+  /// Flutter would get no clicks or scrolling.
   private func installVibrancy() {
     // The theme is dark only.
     self.appearance = NSAppearance(named: .darkAqua)
 
-    guard let contentView = self.contentView,
-          let frameView = contentView.superview else {
-      return
-    }
-    let effectView = NSVisualEffectView(frame: contentView.frame)
+    guard let contentView = self.contentView else { return }
+    let effectView = NSVisualEffectView(frame: contentView.bounds)
     effectView.autoresizingMask = [.width, .height]
     effectView.blendingMode = .behindWindow
     effectView.material = .underWindowBackground
     effectView.state = .followsWindowActiveState
-    frameView.addSubview(effectView, positioned: .below, relativeTo: contentView)
+    contentView.addSubview(effectView, positioned: .below, relativeTo: nil)
   }
 
   func configureFileOpenChannelIfNeeded(
