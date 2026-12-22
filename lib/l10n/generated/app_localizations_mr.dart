@@ -1532,4 +1532,60 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get menuZoomToFit => 'विंडोमध्ये बसवा';
+
+  @override
+  String get thumbnailCacheTitle => 'थंबनेल कॅशे';
+
+  @override
+  String thumbnailCacheDescription(String size) {
+    return 'डिस्कवर $size. यामुळे लायब्ररी वेगाने स्क्रोल होते.';
+  }
+
+  @override
+  String get thumbnailCacheEmpty => 'कोणतेही थंबनेल साठवलेले नाहीत';
+
+  @override
+  String get thumbnailCacheCalculating => 'आकार मोजत आहे…';
+
+  @override
+  String get thumbnailCacheClear => 'साफ करा…';
+
+  @override
+  String get thumbnailCacheClearTitle => 'थंबनेल कॅशे साफ करायचा?';
+
+  @override
+  String thumbnailCacheClearMessage(String size) {
+    return 'यामुळे $size जागा मोकळी होईल. ब्राउझ करताना थंबनेल पुन्हा तयार केले जातील, त्यामुळे सुरुवातीला लायब्ररी मंद वाटू शकते. तुमचे फोटो, संपादने आणि अल्बम यांवर परिणाम होणार नाही.';
+  }
+
+  @override
+  String get thumbnailCacheClearConfirm => 'साफ करा';
+
+  @override
+  String get thumbnailCacheCleared => 'थंबनेल कॅशे साफ केला';
+
+  @override
+  String get thumbnailCacheClearFailed => 'थंबनेल कॅशे साफ करता आला नाही';
+
+  @override
+  String get libraryExpandFolder => 'विस्तृत करा';
+
+  @override
+  String get libraryCollapseFolder => 'संक्षिप्त करा';
+
+  @override
+  String get libraryExpandAll => 'सर्व विस्तृत करा';
+
+  @override
+  String get libraryCollapseAll => 'सर्व संक्षिप्त करा';
+
+  @override
+  String get libraryLocateOpenFolder => 'उघडलेले फोल्डर सूचीत दाखवा';
+
+  @override
+  String get libraryResizeSidebar =>
+      'आकार बदलण्यासाठी ड्रॅग करा, रीसेट करण्यासाठी डबल-क्लिक करा';
+
+  @override
+  String get libraryOpenPhoto => 'व्ह्यूअरमध्ये उघडा';
 }

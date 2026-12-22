@@ -5,6 +5,7 @@ import '../../domain/entities/catalog_image.dart';
 /// One row of the folder sidebar.
 class FolderNode {
   const FolderNode({
+    required this.root,
     required this.path,
     required this.depth,
     required this.imageCount,
@@ -12,6 +13,9 @@ class FolderNode {
     required this.isHidden,
   });
 
+  /// The watched folder this row belongs to. Watched folders can overlap, so
+  /// one path can have a row under each of them.
+  final String root;
   final String path;
 
   /// 0 for a watched folder, 1 for its sub-folders, …
@@ -54,6 +58,12 @@ List<FolderNode> buildFolderTree(
           if (order != 0) {
             return order;
           }
+          // Names that differ only in case are different folders on Linux;
+          // keep each one's sub-folders together.
+          final exact = left[i].compareTo(right[i]);
+          if (exact != 0) {
+            return exact;
+          }
         }
         return left.length.compareTo(right.length);
       });
@@ -61,6 +71,7 @@ List<FolderNode> buildFolderTree(
       final isRoot = p.equals(path, root);
       nodes.add(
         FolderNode(
+          root: root,
           path: path,
           depth: isRoot ? 0 : p.split(p.relative(path, from: root)).length,
           imageCount: counts[path] ?? 0,
@@ -71,4 +82,33 @@ List<FolderNode> buildFolderTree(
     }
   }
   return nodes;
+}
+
+/// A folder with the sub-folders shown below it.
+class FolderBranch {
+  FolderBranch(this.folder, {this.parent});
+
+  final FolderNode folder;
+  final FolderBranch? parent;
+  final List<FolderBranch> children = [];
+}
+
+/// Nests [nodes] (as listed by [buildFolderTree], possibly filtered) and
+/// returns the top level. A folder whose parent was filtered out goes under
+/// its nearest listed ancestor: hiding a folder doesn't hide its sub-folders.
+List<FolderBranch> nestFolders(Iterable<FolderNode> nodes) {
+  final top = <FolderBranch>[];
+  FolderBranch? previous;
+  for (final node in nodes) {
+    var parent = previous;
+    while (parent != null &&
+        !(parent.folder.root == node.root &&
+            p.isWithin(parent.folder.path, node.path))) {
+      parent = parent.parent;
+    }
+    final branch = FolderBranch(node, parent: parent);
+    (parent?.children ?? top).add(branch);
+    previous = branch;
+  }
+  return top;
 }

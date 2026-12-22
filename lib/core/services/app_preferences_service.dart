@@ -18,6 +18,8 @@ class AppPreferencesService {
   static const String _slideshowFullScreenKey = 'slideshowFullScreen';
   static const String _libraryFoldersKey = 'libraryWatchedFolders';
   static const String _libraryHiddenFoldersKey = 'libraryHiddenFolders';
+  static const String _libraryCollapsedFoldersKey = 'libraryCollapsedFolders';
+  static const String _librarySidebarWidthKey = 'librarySidebarWidth';
   static const String _importDestinationKey = 'importDestination';
 
   /// Maximum number of recently opened folders kept in history.
@@ -304,6 +306,37 @@ class AppPreferencesService {
 
   Future<void> setLibraryHiddenFolders(List<String> folders) =>
       _setStringList(_libraryHiddenFoldersKey, folders);
+
+  /// Folders collapsed in the library's folder tree.
+  Future<List<String>> getLibraryCollapsedFolders() =>
+      _getStringList(_libraryCollapsedFoldersKey);
+
+  Future<void> setLibraryCollapsedFolders(List<String> folders) =>
+      _setStringList(_libraryCollapsedFoldersKey, folders);
+
+  /// Width of the library's sidebar, or null for the default.
+  Future<double?> getLibrarySidebarWidth() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final width = preferences.getDouble(_librarySidebarWidthKey);
+      return width != null && width.isFinite && width > 0 ? width : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> setLibrarySidebarWidth(double? width) async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      if (width == null) {
+        await preferences.remove(_librarySidebarWidthKey);
+      } else {
+        await preferences.setDouble(_librarySidebarWidthKey, width);
+      }
+    } catch (_) {
+      // Ignore persistence failures and keep the app usable.
+    }
+  }
 
   Future<String?> getImportDestination() async {
     try {

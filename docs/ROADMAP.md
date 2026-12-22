@@ -162,6 +162,8 @@ architecture choices, so the decisions are called out up front.
   rescan; double-click opens the photo in the viewer with its folder.
 - ✅ Albums (create, rename, delete, add/remove) and an exact duplicate finder
   that only ever moves extra copies to the Trash.
+- ✅ Outline: resizable, collapsible folder tree with right-click menus and a
+  button that finds the open folder; photo context menu in the grid.
 - Deferred / not done:
   - Not tried by hand in the running app yet — covered by unit and widget tests.
   - No live folder watching for the library: it rescans when opened or on
@@ -170,7 +172,8 @@ architecture choices, so the decisions are called out up front.
     (perceptual hash); timeline year/day levels; library multi-select file
     actions (copy/move/trash/export) — use the viewer for those for now.
   - Album entries for photos moved or renamed outside Picavi are dropped.
-  - The thumbnail cache is never pruned (Settings has no "clear" yet).
+  - The thumbnail cache is never pruned automatically; Settings shows its size
+    and can clear it.
   - HEIC/AVIF/TIFF dates come from the file date unless their EXIF sits in
     the first 256 KB.
   - Catalog queries run on the UI isolate (fast for tens of thousands of

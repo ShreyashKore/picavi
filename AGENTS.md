@@ -76,7 +76,8 @@ lib/
                      ThumbnailCache + CachedThumbnailImage, HashingDuplicateFinder,
                      SidecarPhotoInfoRepository, LibraryServices (opens it all)
     presentation/    LibraryController + LibraryState, LibraryScreen, DuplicatesScreen,
-                     sidebar, grid, folder tree
+                     sidebar (one two_dimensional_scrollables TreeView), grid, folder tree,
+                     library_photo_menu.dart (actions shared by selection bar + context menu)
   collage/           collage + contact sheet maker: CollageOptions/CollageService (domain),
                      collage_renderer.dart (pure-Dart layouts) + RasterCollageService (data),
                      options dialog (presentation)
@@ -161,3 +162,6 @@ interface implementations and asserting on the resulting `ViewerState` (see
   menu bar (`ViewerMenuBar`) and behind-window blur (`MainFlutterWindow.swift`).
 - Dark theme only — no light theme.
 - Use `AppImage` (handles raster + SVG), not raw `Image`.
+- Loading thumbnails shimmer (`ShimmerImageFrame.builder`, or `AppImage.shimmerWhileLoading`),
+  so `pumpAndSettle` times out in widget tests while one is still loading; pump fixed
+  frames instead.

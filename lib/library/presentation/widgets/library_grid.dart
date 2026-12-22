@@ -1,10 +1,16 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/shimmer_placeholder.dart';
 import '../../data/services/thumbnail_cache.dart';
 import '../../domain/entities/catalog_image.dart';
+
+/// Two clicks on a photo within this time open it.
+const Duration photoDoubleClickTime = Duration(milliseconds: 400);
 
 /// The photo grid, optionally grouped into month sections (newest first).
 class LibraryGrid extends StatelessWidget {
@@ -17,6 +23,7 @@ class LibraryGrid extends StatelessWidget {
     required this.groupByMonth,
     required this.onTap,
     required this.onOpen,
+    this.onContextMenu,
     this.scrollController,
   });
 
@@ -27,6 +34,10 @@ class LibraryGrid extends StatelessWidget {
   final bool groupByMonth;
   final ValueChanged<CatalogImage> onTap;
   final ValueChanged<CatalogImage> onOpen;
+
+  /// A right-click (or Control-click on macOS) on a photo, with its position
+  /// in the window.
+  final void Function(CatalogImage image, Offset globalPosition)? onContextMenu;
   final ScrollController? scrollController;
 
   @override
@@ -71,6 +82,9 @@ class LibraryGrid extends StatelessWidget {
                     selected: selection.contains(image.path),
                     onTap: () => onTap(image),
                     onOpen: () => onOpen(image),
+                    onContextMenu: onContextMenu == null
+                        ? null
+                        : (position) => onContextMenu!(image, position),
                   );
                 },
               ),
@@ -105,6 +119,7 @@ class _Tile extends StatefulWidget {
     required this.selected,
     required this.onTap,
     required this.onOpen,
+    required this.onContextMenu,
   });
 
   final CatalogImage image;
@@ -112,6 +127,7 @@ class _Tile extends StatefulWidget {
   final bool selected;
   final VoidCallback onTap;
   final VoidCallback onOpen;
+  final ValueChanged<Offset>? onContextMenu;
 
   @override
   State<_Tile> createState() => _TileState();
@@ -119,14 +135,26 @@ class _Tile extends StatefulWidget {
 
 class _TileState extends State<_Tile> {
   DateTime? _lastTap;
+  Offset _tapPosition = Offset.zero;
+
+  void _handleContextMenu(Offset position) {
+    _lastTap = null;
+    widget.onContextMenu?.call(position);
+  }
 
   /// Single clicks select right away; a second click soon after opens.
   void _handleTap() {
+    // Control-click is the Mac's other right-click, but arrives as a click.
+    if (widget.onContextMenu != null &&
+        defaultTargetPlatform == TargetPlatform.macOS &&
+        HardwareKeyboard.instance.isControlPressed) {
+      _handleContextMenu(_tapPosition);
+      return;
+    }
     final now = DateTime.now();
     final last = _lastTap;
     _lastTap = now;
-    if (last != null &&
-        now.difference(last) < const Duration(milliseconds: 400)) {
+    if (last != null && now.difference(last) < photoDoubleClickTime) {
       _lastTap = null;
       widget.onOpen();
     } else {
@@ -148,6 +176,7 @@ class _TileState extends State<_Tile> {
             image: CachedThumbnailImage(widget.cache, image),
             fit: BoxFit.cover,
             gaplessPlayback: true,
+            frameBuilder: ShimmerImageFrame.builder,
             errorBuilder: (_, _, _) => const Center(
               child: Icon(Icons.broken_image_outlined, size: 20),
             ),
@@ -197,7 +226,14 @@ class _TileState extends State<_Tile> {
         label: image.name,
         selected: widget.selected,
         button: true,
-        child: GestureDetector(onTap: _handleTap, child: tile),
+        child: GestureDetector(
+          onTapDown: (details) => _tapPosition = details.globalPosition,
+          onTap: _handleTap,
+          onSecondaryTapUp: widget.onContextMenu == null
+              ? null
+              : (details) => _handleContextMenu(details.globalPosition),
+          child: tile,
+        ),
       ),
     );
   }

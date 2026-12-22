@@ -180,6 +180,7 @@ class _PreviewStrip extends StatelessWidget {
                     cacheWidth: cacheSize,
                     cacheHeight: cacheSize,
                     filterQuality: FilterQuality.low,
+                    shimmerWhileLoading: true,
                     errorBuilder: (_, _, _) => const ColoredBox(
                       color: AppColors.topOverlay,
                       child: Icon(

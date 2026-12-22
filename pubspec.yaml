@@ -55,6 +55,7 @@ dependencies:
   latlong2: ^0.10.1
   printing: ^5.15.1
   pdf: ^3.13.1
+  two_dimensional_scrollables: ^0.5.9
 
 dev_dependencies:
   flutter_test:

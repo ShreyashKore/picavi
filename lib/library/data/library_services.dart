@@ -47,17 +47,26 @@ class LibraryServices {
     required AppPreferencesService preferences,
     required FileOperationsService fileOperations,
   }) async {
-    final support = (await getApplicationSupportDirectory()).path;
+    final folder = await _libraryFolder();
     return LibraryServices(
-      catalog: SqliteCatalogRepository.open(
-        p.join(support, 'library', 'catalog.sqlite'),
-      ),
-      thumbnails: ThumbnailCache(p.join(support, 'library', 'thumbnails')),
+      catalog: SqliteCatalogRepository.open(p.join(folder, 'catalog.sqlite')),
+      thumbnails: _thumbnailsIn(folder),
       settings: PreferencesLibrarySettingsRepository(preferences),
       photoInfo: const SidecarPhotoInfoRepository(),
       fileOperations: fileOperations,
     );
   }
+
+  /// The thumbnail cache on its own, without opening the catalog. It can be
+  /// used alongside the one from [open].
+  static Future<ThumbnailCache> openThumbnails() async =>
+      _thumbnailsIn(await _libraryFolder());
+
+  static Future<String> _libraryFolder() async =>
+      p.join((await getApplicationSupportDirectory()).path, 'library');
+
+  static ThumbnailCache _thumbnailsIn(String folder) =>
+      ThumbnailCache(p.join(folder, 'thumbnails'));
 
   final CatalogRepository catalog;
   final ThumbnailCache thumbnails;

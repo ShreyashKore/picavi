@@ -387,5 +387,22 @@
   "menuEditImage": "Editar…",
   "menuFirstImage": "Primera imagen",
   "menuLastImage": "Última imagen",
-  "menuZoomToFit": "Ajustar al tamaño de la ventana"
+  "menuZoomToFit": "Ajustar al tamaño de la ventana",
+  "thumbnailCacheTitle": "Caché de miniaturas",
+  "thumbnailCacheDescription": "{size} en disco. Permite desplazarse con rapidez por la biblioteca.",
+  "thumbnailCacheEmpty": "No hay miniaturas guardadas",
+  "thumbnailCacheCalculating": "Calculando el tamaño…",
+  "thumbnailCacheClear": "Vaciar…",
+  "thumbnailCacheClearTitle": "¿Vaciar la caché de miniaturas?",
+  "thumbnailCacheClearMessage": "Se liberarán {size}. Las miniaturas se volverán a generar a medida que navegues, por lo que la biblioteca puede ir más lenta al principio. Tus fotos, ediciones y álbumes no se ven afectados.",
+  "thumbnailCacheClearConfirm": "Vaciar",
+  "thumbnailCacheCleared": "Caché de miniaturas vaciada",
+  "thumbnailCacheClearFailed": "No se pudo vaciar la caché de miniaturas",
+  "libraryExpandFolder": "Expandir",
+  "libraryCollapseFolder": "Contraer",
+  "libraryExpandAll": "Expandir todo",
+  "libraryCollapseAll": "Contraer todo",
+  "libraryLocateOpenFolder": "Mostrar la carpeta abierta en la lista",
+  "libraryResizeSidebar": "Arrastra para cambiar el tamaño; doble clic para restablecer",
+  "libraryOpenPhoto": "Abrir en el visor"
 }

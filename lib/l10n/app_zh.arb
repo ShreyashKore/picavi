@@ -387,5 +387,22 @@
   "menuEditImage": "编辑…",
   "menuFirstImage": "第一张图像",
   "menuLastImage": "最后一张图像",
-  "menuZoomToFit": "适合窗口大小"
+  "menuZoomToFit": "适合窗口大小",
+  "thumbnailCacheTitle": "缩略图缓存",
+  "thumbnailCacheDescription": "占用磁盘 {size}。可让图库滚动更流畅。",
+  "thumbnailCacheEmpty": "没有已存储的缩略图",
+  "thumbnailCacheCalculating": "正在计算大小…",
+  "thumbnailCacheClear": "清除…",
+  "thumbnailCacheClearTitle": "清除缩略图缓存？",
+  "thumbnailCacheClearMessage": "这将释放 {size}。浏览时会重新生成缩略图，因此图库起初可能会变慢。您的照片、编辑和相册不受影响。",
+  "thumbnailCacheClearConfirm": "清除",
+  "thumbnailCacheCleared": "已清除缩略图缓存",
+  "thumbnailCacheClearFailed": "无法清除缩略图缓存",
+  "libraryExpandFolder": "展开",
+  "libraryCollapseFolder": "折叠",
+  "libraryExpandAll": "全部展开",
+  "libraryCollapseAll": "全部折叠",
+  "libraryLocateOpenFolder": "在列表中显示当前打开的文件夹",
+  "libraryResizeSidebar": "拖动可调整大小，双击可重置",
+  "libraryOpenPhoto": "在查看器中打开"
 }

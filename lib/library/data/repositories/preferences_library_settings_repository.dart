@@ -23,6 +23,21 @@ class PreferencesLibrarySettingsRepository
       _preferences.setLibraryHiddenFolders(folders.toList()..sort());
 
   @override
+  Future<Set<String>> collapsedFolders() async =>
+      (await _preferences.getLibraryCollapsedFolders()).toSet();
+
+  @override
+  Future<void> setCollapsedFolders(Set<String> folders) =>
+      _preferences.setLibraryCollapsedFolders(folders.toList()..sort());
+
+  @override
+  Future<double?> sidebarWidth() => _preferences.getLibrarySidebarWidth();
+
+  @override
+  Future<void> setSidebarWidth(double? width) =>
+      _preferences.setLibrarySidebarWidth(width);
+
+  @override
   Future<String?> importDestination() => _preferences.getImportDestination();
 
   @override

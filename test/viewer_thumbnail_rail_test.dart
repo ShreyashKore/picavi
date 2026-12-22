@@ -43,6 +43,14 @@ void _expectSize(Size actual, Size expected) {
   expect(actual.height, moreOrLessEquals(expected.height));
 }
 
+/// Not pumpAndSettle: these images never load, so they shimmer forever.
+Future<void> _finishTransition(WidgetTester tester) async {
+  await tester.pump(); // post-frame callback starts the scroll
+  await tester.pump(); // first tick
+  await tester.pump(ViewerThumbnailRail.transitionDuration * 2);
+  await tester.pump();
+}
+
 void main() {
   testWidgets('keeps the current thumbnail centred and larger', (tester) async {
     final controller = ScrollController();
@@ -52,7 +60,7 @@ void main() {
 
     for (final index in [0, 5, 6, 29]) {
       await tester.pumpWidget(_rail(controller, index));
-      await tester.pumpAndSettle();
+      await _finishTransition(tester);
 
       final selected = _thumbnailRect(tester, index);
       expect(selected.center.dx, moreOrLessEquals(railCenterX, epsilon: 0.5));
@@ -73,7 +81,7 @@ void main() {
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(_rail(controller, 3));
-    await tester.pumpAndSettle();
+    await _finishTransition(tester);
     final start = controller.offset;
 
     await tester.pumpWidget(_rail(controller, 4));
@@ -83,7 +91,7 @@ void main() {
     expect(controller.offset, greaterThan(start));
     expect(controller.offset, lessThan(target));
 
-    await tester.pumpAndSettle();
+    await _finishTransition(tester);
     expect(controller.offset, moreOrLessEquals(target));
   });
 }

@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/l10n/l10n_extensions.dart';
 import '../../../../core/services/app_preferences_service.dart';
 import '../../../../core/services/default_viewer_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../library/domain/services/thumbnail_cache_store.dart';
+import '../../../library/presentation/widgets/library_dialogs.dart';
 import '../../data/services/slideshow_settings_store.dart';
 import '../../domain/entities/slideshow_settings.dart';
 
@@ -18,6 +21,7 @@ class SettingsScreen extends StatefulWidget {
     required this.slideshowSettingsStore,
     this.initialStatus,
     this.showLiveTextSetting = false,
+    this.thumbnailCacheStore,
   });
 
   final AppPreferencesService appPreferencesService;
@@ -27,6 +31,9 @@ class SettingsScreen extends StatefulWidget {
 
   /// Shows the "Select text in images" switch (platforms with Live Text).
   final bool showLiveTextSetting;
+
+  /// Shows the size of the thumbnail cache and a button to clear it.
+  final ThumbnailCacheStore? thumbnailCacheStore;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -46,6 +53,11 @@ class _SettingsScreenState extends State<SettingsScreen>
   String _versionLabel = '—';
   bool _isVersionUnavailable = false;
   SlideshowSettings? _slideshowSettings;
+  bool _isMeasuringThumbnails = true;
+  bool _isClearingThumbnails = false;
+
+  /// Null if the cache couldn't be read.
+  int? _thumbnailBytes;
 
   @override
   void initState() {
@@ -54,6 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     _status = widget.initialStatus;
     _isLoadingStatus = widget.initialStatus == null;
     unawaited(_loadScreenData(refreshStatus: widget.initialStatus == null));
+    unawaited(_measureThumbnails());
   }
 
   @override
@@ -210,6 +223,103 @@ class _SettingsScreenState extends State<SettingsScreen>
     await widget.slideshowSettingsStore.save(settings);
   }
 
+  Future<void> _measureThumbnails() async {
+    final store = widget.thumbnailCacheStore;
+    if (store == null) {
+      return;
+    }
+    final bytes = await store.sizeInBytes();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _thumbnailBytes = bytes;
+      _isMeasuringThumbnails = false;
+    });
+  }
+
+  Future<void> _clearThumbnails(ThumbnailCacheStore store, int bytes) async {
+    final l10n = context.l10n;
+    final confirmed = await confirm(
+      context,
+      title: l10n.thumbnailCacheClearTitle,
+      message: l10n.thumbnailCacheClearMessage(_formatBytes(bytes)),
+      confirmLabel: l10n.thumbnailCacheClearConfirm,
+    );
+    if (!confirmed || !mounted) {
+      return;
+    }
+
+    setState(() => _isClearingThumbnails = true);
+    final cleared = await store.clear();
+    // Drops decoded thumbnails too. Images on screen are kept by their
+    // widgets, so the open photo isn't affected.
+    PaintingBinding.instance.imageCache.clear();
+    await _measureThumbnails();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _isClearingThumbnails = false);
+
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            cleared
+                ? context.l10n.thumbnailCacheCleared
+                : context.l10n.thumbnailCacheClearFailed,
+          ),
+        ),
+      );
+  }
+
+  /// A size such as "12.4 MB", in the same units as the image info overlay.
+  String _formatBytes(int bytes) {
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    var value = bytes.toDouble();
+    var unit = 0;
+    // 1023.95 and up would round to "1,024".
+    while (value >= 1023.95 && unit < units.length - 1) {
+      value /= 1024;
+      unit += 1;
+    }
+    final number = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toString(),
+    )..maximumFractionDigits = 1;
+    return '${number.format(value)} ${units[unit]}';
+  }
+
+  Widget _buildThumbnailCacheTile(ThumbnailCacheStore store) {
+    final l10n = context.l10n;
+    final bytes = _thumbnailBytes;
+    final canClear =
+        !_isMeasuringThumbnails &&
+        !_isClearingThumbnails &&
+        bytes != null &&
+        bytes > 0;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const CircleAvatar(child: Icon(Icons.photo_library_outlined)),
+      title: Text(l10n.thumbnailCacheTitle),
+      subtitle: Text(
+        _isMeasuringThumbnails
+            ? l10n.thumbnailCacheCalculating
+            : switch (bytes) {
+                null => l10n.unknownValue,
+                0 => l10n.thumbnailCacheEmpty,
+                _ => l10n.thumbnailCacheDescription(_formatBytes(bytes)),
+              },
+      ),
+      trailing: FilledButton(
+        onPressed: canClear
+            ? () => unawaited(_clearThumbnails(store, bytes))
+            : null,
+        child: Text(l10n.thumbnailCacheClear),
+      ),
+    );
+  }
+
   List<Widget> _buildSlideshowSection(SlideshowSettings settings) {
     final l10n = context.l10n;
     return [
@@ -352,126 +462,137 @@ class _SettingsScreenState extends State<SettingsScreen>
                         color: Colors.white.withValues(alpha: 0.08),
                       ),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const CircleAvatar(
-                              child: Icon(Icons.image_search_outlined),
-                            ),
-                            title: Text(context.l10n.defaultViewerTitle),
-                            subtitle: Text(_statusDescription(_status)),
-                            trailing: _isLoadingStatus
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
+                    // The tiles' ink would be hidden behind the panel's color.
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const CircleAvatar(
+                                child: Icon(Icons.image_search_outlined),
+                              ),
+                              title: Text(context.l10n.defaultViewerTitle),
+                              subtitle: Text(_statusDescription(_status)),
+                              trailing: _isLoadingStatus
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : FilledButton(
+                                      onPressed:
+                                          (_status?.isSupported ?? false) &&
+                                              !_isUpdatingDefaultViewer
+                                          ? _setDefaultViewer
+                                          : null,
+                                      child: Text(
+                                        _isUpdatingDefaultViewer
+                                            ? context.l10n.defaultViewerChecking
+                                            : _defaultViewerActionLabel(
+                                                _status,
+                                              ),
+                                      ),
                                     ),
-                                  )
-                                : FilledButton(
-                                    onPressed:
-                                        (_status?.isSupported ?? false) &&
-                                            !_isUpdatingDefaultViewer
-                                        ? _setDefaultViewer
-                                        : null,
-                                    child: Text(
-                                      _isUpdatingDefaultViewer
-                                          ? context.l10n.defaultViewerChecking
-                                          : _defaultViewerActionLabel(_status),
-                                    ),
-                                  ),
-                          ),
-                          const Divider(height: 28),
-                          SwitchListTile.adaptive(
-                            contentPadding: EdgeInsets.zero,
-                            secondary: const CircleAvatar(
-                              child: Icon(Icons.history_toggle_off),
                             ),
-                            value: _restoreLastOpenedImageEnabled,
-                            onChanged:
-                                _isLoadingResumePreference ||
-                                    _isUpdatingResumePreference
-                                ? null
-                                : (value) => unawaited(
-                                    _setRestoreLastOpenedImageEnabled(value),
-                                  ),
-                            title: Text(
-                              context.l10n.restoreLastOpenedImageTitle,
-                            ),
-                            subtitle: Text(
-                              context.l10n.restoreLastOpenedImageDescription,
-                            ),
-                          ),
-                          if (_isLoadingResumePreference ||
-                              _isUpdatingResumePreference)
-                            const Padding(
-                              padding: EdgeInsets.only(bottom: 8),
-                              child: LinearProgressIndicator(minHeight: 2),
-                            ),
-                          const Divider(height: 28),
-                          SwitchListTile.adaptive(
-                            contentPadding: EdgeInsets.zero,
-                            secondary: const CircleAvatar(
-                              child: Icon(Icons.folder_copy_outlined),
-                            ),
-                            value: _showRecentFoldersEnabled,
-                            onChanged:
-                                _isLoadingResumePreference ||
-                                    _isUpdatingRecentFoldersPreference
-                                ? null
-                                : (value) => unawaited(
-                                    _setShowRecentFoldersEnabled(value),
-                                  ),
-                            title: Text(context.l10n.showRecentFoldersTitle),
-                            subtitle: Text(
-                              context.l10n.showRecentFoldersDescription,
-                            ),
-                          ),
-                          if (_isUpdatingRecentFoldersPreference)
-                            const Padding(
-                              padding: EdgeInsets.only(bottom: 8),
-                              child: LinearProgressIndicator(minHeight: 2),
-                            ),
-                          const Divider(height: 28),
-                          if (widget.showLiveTextSetting) ...[
+                            const Divider(height: 28),
                             SwitchListTile.adaptive(
                               contentPadding: EdgeInsets.zero,
                               secondary: const CircleAvatar(
-                                child: Icon(Icons.text_fields),
+                                child: Icon(Icons.history_toggle_off),
                               ),
-                              value: _liveTextEnabled,
-                              onChanged: _isLoadingResumePreference
+                              value: _restoreLastOpenedImageEnabled,
+                              onChanged:
+                                  _isLoadingResumePreference ||
+                                      _isUpdatingResumePreference
                                   ? null
-                                  : (value) =>
-                                        unawaited(_setLiveTextEnabled(value)),
-                              title: Text(context.l10n.liveTextSettingTitle),
+                                  : (value) => unawaited(
+                                      _setRestoreLastOpenedImageEnabled(value),
+                                    ),
+                              title: Text(
+                                context.l10n.restoreLastOpenedImageTitle,
+                              ),
                               subtitle: Text(
-                                context.l10n.liveTextSettingDescription,
+                                context.l10n.restoreLastOpenedImageDescription,
                               ),
                             ),
+                            if (_isLoadingResumePreference ||
+                                _isUpdatingResumePreference)
+                              const Padding(
+                                padding: EdgeInsets.only(bottom: 8),
+                                child: LinearProgressIndicator(minHeight: 2),
+                              ),
                             const Divider(height: 28),
-                          ],
-                          if (_slideshowSettings case final settings?) ...[
-                            ..._buildSlideshowSection(settings),
+                            SwitchListTile.adaptive(
+                              contentPadding: EdgeInsets.zero,
+                              secondary: const CircleAvatar(
+                                child: Icon(Icons.folder_copy_outlined),
+                              ),
+                              value: _showRecentFoldersEnabled,
+                              onChanged:
+                                  _isLoadingResumePreference ||
+                                      _isUpdatingRecentFoldersPreference
+                                  ? null
+                                  : (value) => unawaited(
+                                      _setShowRecentFoldersEnabled(value),
+                                    ),
+                              title: Text(context.l10n.showRecentFoldersTitle),
+                              subtitle: Text(
+                                context.l10n.showRecentFoldersDescription,
+                              ),
+                            ),
+                            if (_isUpdatingRecentFoldersPreference)
+                              const Padding(
+                                padding: EdgeInsets.only(bottom: 8),
+                                child: LinearProgressIndicator(minHeight: 2),
+                              ),
                             const Divider(height: 28),
+                            if (widget.showLiveTextSetting) ...[
+                              SwitchListTile.adaptive(
+                                contentPadding: EdgeInsets.zero,
+                                secondary: const CircleAvatar(
+                                  child: Icon(Icons.text_fields),
+                                ),
+                                value: _liveTextEnabled,
+                                onChanged: _isLoadingResumePreference
+                                    ? null
+                                    : (value) =>
+                                          unawaited(_setLiveTextEnabled(value)),
+                                title: Text(context.l10n.liveTextSettingTitle),
+                                subtitle: Text(
+                                  context.l10n.liveTextSettingDescription,
+                                ),
+                              ),
+                              const Divider(height: 28),
+                            ],
+                            if (_slideshowSettings case final settings?) ...[
+                              ..._buildSlideshowSection(settings),
+                              const Divider(height: 28),
+                            ],
+                            if (widget.thumbnailCacheStore
+                                case final store?) ...[
+                              _buildThumbnailCacheTile(store),
+                              const Divider(height: 28),
+                            ],
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const CircleAvatar(
+                                child: Icon(Icons.info_outline),
+                              ),
+                              title: Text(context.l10n.versionTitle),
+                              subtitle: Text(
+                                _isVersionUnavailable
+                                    ? context.l10n.unknownValue
+                                    : _versionLabel,
+                              ),
+                            ),
                           ],
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const CircleAvatar(
-                              child: Icon(Icons.info_outline),
-                            ),
-                            title: Text(context.l10n.versionTitle),
-                            subtitle: Text(
-                              _isVersionUnavailable
-                                  ? context.l10n.unknownValue
-                                  : _versionLabel,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

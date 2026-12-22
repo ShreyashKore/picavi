@@ -1478,4 +1478,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get menuZoomToFit => '适合窗口大小';
+
+  @override
+  String get thumbnailCacheTitle => '缩略图缓存';
+
+  @override
+  String thumbnailCacheDescription(String size) {
+    return '占用磁盘 $size。可让图库滚动更流畅。';
+  }
+
+  @override
+  String get thumbnailCacheEmpty => '没有已存储的缩略图';
+
+  @override
+  String get thumbnailCacheCalculating => '正在计算大小…';
+
+  @override
+  String get thumbnailCacheClear => '清除…';
+
+  @override
+  String get thumbnailCacheClearTitle => '清除缩略图缓存？';
+
+  @override
+  String thumbnailCacheClearMessage(String size) {
+    return '这将释放 $size。浏览时会重新生成缩略图，因此图库起初可能会变慢。您的照片、编辑和相册不受影响。';
+  }
+
+  @override
+  String get thumbnailCacheClearConfirm => '清除';
+
+  @override
+  String get thumbnailCacheCleared => '已清除缩略图缓存';
+
+  @override
+  String get thumbnailCacheClearFailed => '无法清除缩略图缓存';
+
+  @override
+  String get libraryExpandFolder => '展开';
+
+  @override
+  String get libraryCollapseFolder => '折叠';
+
+  @override
+  String get libraryExpandAll => '全部展开';
+
+  @override
+  String get libraryCollapseAll => '全部折叠';
+
+  @override
+  String get libraryLocateOpenFolder => '在列表中显示当前打开的文件夹';
+
+  @override
+  String get libraryResizeSidebar => '拖动可调整大小，双击可重置';
+
+  @override
+  String get libraryOpenPhoto => '在查看器中打开';
 }

@@ -30,6 +30,7 @@ import '../../../editor/presentation/screens/editor_screen.dart';
 import '../../../editor/presentation/widgets/export_options_dialog.dart';
 import '../../../library/data/library_services.dart';
 import '../../../library/data/repositories/sidecar_photo_info_repository.dart';
+import '../../../library/domain/services/thumbnail_cache_store.dart';
 import '../../../library/presentation/screens/library_screen.dart';
 import '../../data/repositories/file_system_image_repository.dart';
 import '../../data/services/desktop_file_operations_service.dart';
@@ -596,6 +597,9 @@ class _ViewerScreenState extends State<ViewerScreen>
       MaterialPageRoute(
         builder: (context) => LibraryScreen(
           services: services,
+          openImagePath: _controller.state.hasImages
+              ? _controller.state.currentImage.path
+              : null,
           pickFolder: () => _controller.pickFolder(
             DirectoryAccessTexts(
               prompt: context.l10n.libraryAddFolder,
@@ -962,6 +966,15 @@ class _ViewerScreenState extends State<ViewerScreen>
   }
 
   Future<void> _openSettings() async {
+    ThumbnailCacheStore? thumbnailCacheStore;
+    try {
+      thumbnailCacheStore = await LibraryServices.openThumbnails();
+    } catch (error) {
+      debugPrint('Unable to find the thumbnail cache: $error');
+    }
+    if (!mounted) {
+      return;
+    }
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => SettingsScreen(
@@ -970,6 +983,7 @@ class _ViewerScreenState extends State<ViewerScreen>
           initialStatus: _defaultViewerStatus,
           slideshowSettingsStore: _slideshowSettingsStore,
           showLiveTextSetting: _liveTextController.isAvailable,
+          thumbnailCacheStore: thumbnailCacheStore,
         ),
       ),
     );

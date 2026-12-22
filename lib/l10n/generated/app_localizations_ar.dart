@@ -1532,4 +1532,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get menuZoomToFit => 'ملاءمة النافذة';
+
+  @override
+  String get thumbnailCacheTitle => 'ذاكرة الصور المصغّرة';
+
+  @override
+  String thumbnailCacheDescription(String size) {
+    return '$size على القرص. تُبقي التمرير في المكتبة سريعًا.';
+  }
+
+  @override
+  String get thumbnailCacheEmpty => 'لا توجد صور مصغّرة محفوظة';
+
+  @override
+  String get thumbnailCacheCalculating => 'جارٍ حساب الحجم…';
+
+  @override
+  String get thumbnailCacheClear => 'مسح…';
+
+  @override
+  String get thumbnailCacheClearTitle => 'هل تريد مسح ذاكرة الصور المصغّرة؟';
+
+  @override
+  String thumbnailCacheClearMessage(String size) {
+    return 'سيؤدي هذا إلى تحرير $size. سيُعاد إنشاء الصور المصغّرة أثناء التصفح، لذا قد تكون المكتبة أبطأ في البداية. لن تتأثر صورك وتعديلاتك وألبوماتك.';
+  }
+
+  @override
+  String get thumbnailCacheClearConfirm => 'مسح';
+
+  @override
+  String get thumbnailCacheCleared => 'تم مسح ذاكرة الصور المصغّرة';
+
+  @override
+  String get thumbnailCacheClearFailed => 'تعذّر مسح ذاكرة الصور المصغّرة';
+
+  @override
+  String get libraryExpandFolder => 'توسيع';
+
+  @override
+  String get libraryCollapseFolder => 'طي';
+
+  @override
+  String get libraryExpandAll => 'توسيع الكل';
+
+  @override
+  String get libraryCollapseAll => 'طي الكل';
+
+  @override
+  String get libraryLocateOpenFolder => 'إظهار المجلد المفتوح في القائمة';
+
+  @override
+  String get libraryResizeSidebar =>
+      'اسحب لتغيير الحجم، وانقر مرتين لإعادة الضبط';
+
+  @override
+  String get libraryOpenPhoto => 'فتح في العارض';
 }

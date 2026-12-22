@@ -69,6 +69,23 @@ class InMemoryLibrarySettings implements LibrarySettingsRepository {
   @override
   Future<void> setHiddenFolders(Set<String> folders) async => hidden = folders;
 
+  Set<String> collapsed = {};
+
+  @override
+  Future<Set<String>> collapsedFolders() async => collapsed;
+
+  @override
+  Future<void> setCollapsedFolders(Set<String> folders) async =>
+      collapsed = folders;
+
+  double? width;
+
+  @override
+  Future<double?> sidebarWidth() async => width;
+
+  @override
+  Future<void> setSidebarWidth(double? width) async => this.width = width;
+
   String? destination;
 
   @override

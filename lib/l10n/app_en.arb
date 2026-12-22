@@ -1776,5 +1776,85 @@
   "menuZoomToFit": "Zoom to Fit",
   "@menuZoomToFit": {
     "description": "macOS menu bar: menuZoomToFit."
+  },
+  "thumbnailCacheTitle": "Thumbnail cache",
+  "@thumbnailCacheTitle": {
+    "description": "Settings: thumbnailCacheTitle."
+  },
+  "thumbnailCacheDescription": "{size} on disk. Keeps the library quick to scroll.",
+  "@thumbnailCacheDescription": {
+    "description": "Settings: thumbnailCacheDescription.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "12.4 MB"
+      }
+    }
+  },
+  "thumbnailCacheEmpty": "No thumbnails stored",
+  "@thumbnailCacheEmpty": {
+    "description": "Settings: thumbnailCacheEmpty."
+  },
+  "thumbnailCacheCalculating": "Calculating size…",
+  "@thumbnailCacheCalculating": {
+    "description": "Settings: thumbnailCacheCalculating."
+  },
+  "thumbnailCacheClear": "Clear…",
+  "@thumbnailCacheClear": {
+    "description": "Settings: thumbnailCacheClear."
+  },
+  "thumbnailCacheClearTitle": "Clear the thumbnail cache?",
+  "@thumbnailCacheClearTitle": {
+    "description": "Settings: thumbnailCacheClearTitle."
+  },
+  "thumbnailCacheClearMessage": "This frees {size}. Thumbnails will be regenerated as you browse, so the library may be slower at first. Your photos, edits and albums aren't affected.",
+  "@thumbnailCacheClearMessage": {
+    "description": "Settings: thumbnailCacheClearMessage.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "12.4 MB"
+      }
+    }
+  },
+  "thumbnailCacheClearConfirm": "Clear",
+  "@thumbnailCacheClearConfirm": {
+    "description": "Settings: thumbnailCacheClearConfirm."
+  },
+  "thumbnailCacheCleared": "Thumbnail cache cleared",
+  "@thumbnailCacheCleared": {
+    "description": "Settings: thumbnailCacheCleared."
+  },
+  "thumbnailCacheClearFailed": "Couldn't clear the thumbnail cache",
+  "@thumbnailCacheClearFailed": {
+    "description": "Settings: thumbnailCacheClearFailed."
+  },
+  "libraryExpandFolder": "Expand",
+  "@libraryExpandFolder": {
+    "description": "Library: libraryExpandFolder."
+  },
+  "libraryCollapseFolder": "Collapse",
+  "@libraryCollapseFolder": {
+    "description": "Library: libraryCollapseFolder."
+  },
+  "libraryExpandAll": "Expand all",
+  "@libraryExpandAll": {
+    "description": "Library: libraryExpandAll."
+  },
+  "libraryCollapseAll": "Collapse all",
+  "@libraryCollapseAll": {
+    "description": "Library: libraryCollapseAll."
+  },
+  "libraryLocateOpenFolder": "Show the open folder in the list",
+  "@libraryLocateOpenFolder": {
+    "description": "Library: libraryLocateOpenFolder."
+  },
+  "libraryResizeSidebar": "Drag to resize, double-click to reset",
+  "@libraryResizeSidebar": {
+    "description": "Library: libraryResizeSidebar."
+  },
+  "libraryOpenPhoto": "Open in viewer",
+  "@libraryOpenPhoto": {
+    "description": "Library: libraryOpenPhoto."
   }
 }

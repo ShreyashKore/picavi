@@ -218,7 +218,18 @@ class LibraryController extends ChangeNotifier {
   // -------------------------------------------------------------------------
   // Selection
 
-  /// A plain click: select just [path].
+  /// A plain click: selects just [path], or deselects it if it was the only
+  /// photo selected.
+  void click(String path) {
+    final selection = _state.selection;
+    if (selection.length == 1 && selection.contains(path)) {
+      clearSelection();
+    } else {
+      select(path);
+    }
+  }
+
+  /// Selects just [path].
   void select(String path) {
     _setState(_state.copyWith(selection: {path}, anchorPath: () => path));
   }
@@ -227,10 +238,16 @@ class LibraryController extends ChangeNotifier {
   void toggleSelection(String path) {
     final next = {..._state.selection};
     next.contains(path) ? next.remove(path) : next.add(path);
-    _setState(_state.copyWith(selection: next, anchorPath: () => path));
+    _setState(
+      _state.copyWith(
+        selection: next,
+        anchorPath: () => next.isEmpty ? null : path,
+      ),
+    );
   }
 
-  /// Shift-click: everything between the last clicked photo and [path].
+  /// Shift-click: everything between the last clicked photo and [path], or
+  /// just [path] (where the next range then starts) if there is none.
   void selectRange(String path) {
     final paths = [for (final image in _state.images) image.path];
     final anchor = paths.indexOf(_state.anchorPath ?? path);
@@ -243,7 +260,12 @@ class LibraryController extends ChangeNotifier {
       from < target ? from : target,
       (from < target ? target : from) + 1,
     );
-    _setState(_state.copyWith(selection: {..._state.selection, ...range}));
+    _setState(
+      _state.copyWith(
+        selection: {..._state.selection, ...range},
+        anchorPath: anchor < 0 ? () => path : null,
+      ),
+    );
   }
 
   void selectAll() {
@@ -255,7 +277,9 @@ class LibraryController extends ChangeNotifier {
   }
 
   void clearSelection() {
-    _setState(_state.copyWith(selection: const <String>{}));
+    _setState(
+      _state.copyWith(selection: const <String>{}, anchorPath: () => null),
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -359,13 +383,12 @@ class LibraryController extends ChangeNotifier {
 
   bool get canShare => _fileOperations.canShare;
 
-  /// Opens the system share menu for the selection.
-  Future<bool> shareSelection(ShareAnchor anchor) async {
-    final selected = _state.selectedInOrder;
-    if (selected.isEmpty || !canShare) {
+  /// Opens the system share menu for [paths].
+  Future<bool> sharePhotos(List<String> paths, ShareAnchor anchor) async {
+    if (paths.isEmpty || !canShare) {
       return false;
     }
-    return _fileOperations.share(selected, anchor);
+    return _fileOperations.share(paths, anchor);
   }
 
   // -------------------------------------------------------------------------

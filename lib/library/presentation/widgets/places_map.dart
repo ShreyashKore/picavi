@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/l10n/l10n_extensions.dart';
+import '../../../core/widgets/shimmer_placeholder.dart';
 import '../../data/services/thumbnail_cache.dart';
 import '../../domain/entities/catalog_image.dart';
 import '../../domain/entities/geo_point.dart';
@@ -132,6 +133,7 @@ class _ClusterMarker extends StatelessWidget {
                     child: Image(
                       image: CachedThumbnailImage(cache, cluster.images.first),
                       fit: BoxFit.cover,
+                      frameBuilder: ShimmerImageFrame.builder,
                       errorBuilder: (_, _, _) =>
                           const ColoredBox(color: Colors.black45),
                     ),

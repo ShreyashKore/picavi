@@ -1541,4 +1541,62 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get menuZoomToFit => 'Ajustar al tamaño de la ventana';
+
+  @override
+  String get thumbnailCacheTitle => 'Caché de miniaturas';
+
+  @override
+  String thumbnailCacheDescription(String size) {
+    return '$size en disco. Permite desplazarse con rapidez por la biblioteca.';
+  }
+
+  @override
+  String get thumbnailCacheEmpty => 'No hay miniaturas guardadas';
+
+  @override
+  String get thumbnailCacheCalculating => 'Calculando el tamaño…';
+
+  @override
+  String get thumbnailCacheClear => 'Vaciar…';
+
+  @override
+  String get thumbnailCacheClearTitle => '¿Vaciar la caché de miniaturas?';
+
+  @override
+  String thumbnailCacheClearMessage(String size) {
+    return 'Se liberarán $size. Las miniaturas se volverán a generar a medida que navegues, por lo que la biblioteca puede ir más lenta al principio. Tus fotos, ediciones y álbumes no se ven afectados.';
+  }
+
+  @override
+  String get thumbnailCacheClearConfirm => 'Vaciar';
+
+  @override
+  String get thumbnailCacheCleared => 'Caché de miniaturas vaciada';
+
+  @override
+  String get thumbnailCacheClearFailed =>
+      'No se pudo vaciar la caché de miniaturas';
+
+  @override
+  String get libraryExpandFolder => 'Expandir';
+
+  @override
+  String get libraryCollapseFolder => 'Contraer';
+
+  @override
+  String get libraryExpandAll => 'Expandir todo';
+
+  @override
+  String get libraryCollapseAll => 'Contraer todo';
+
+  @override
+  String get libraryLocateOpenFolder =>
+      'Mostrar la carpeta abierta en la lista';
+
+  @override
+  String get libraryResizeSidebar =>
+      'Arrastra para cambiar el tamaño; doble clic para restablecer';
+
+  @override
+  String get libraryOpenPhoto => 'Abrir en el visor';
 }

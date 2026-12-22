@@ -2367,6 +2367,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom to Fit'**
   String get menuZoomToFit;
+
+  /// Settings: thumbnailCacheTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbnail cache'**
+  String get thumbnailCacheTitle;
+
+  /// Settings: thumbnailCacheDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} on disk. Keeps the library quick to scroll.'**
+  String thumbnailCacheDescription(String size);
+
+  /// Settings: thumbnailCacheEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No thumbnails stored'**
+  String get thumbnailCacheEmpty;
+
+  /// Settings: thumbnailCacheCalculating.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating size…'**
+  String get thumbnailCacheCalculating;
+
+  /// Settings: thumbnailCacheClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear…'**
+  String get thumbnailCacheClear;
+
+  /// Settings: thumbnailCacheClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the thumbnail cache?'**
+  String get thumbnailCacheClearTitle;
+
+  /// Settings: thumbnailCacheClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This frees {size}. Thumbnails will be regenerated as you browse, so the library may be slower at first. Your photos, edits and albums aren\'t affected.'**
+  String thumbnailCacheClearMessage(String size);
+
+  /// Settings: thumbnailCacheClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get thumbnailCacheClearConfirm;
+
+  /// Settings: thumbnailCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbnail cache cleared'**
+  String get thumbnailCacheCleared;
+
+  /// Settings: thumbnailCacheClearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t clear the thumbnail cache'**
+  String get thumbnailCacheClearFailed;
+
+  /// Library: libraryExpandFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get libraryExpandFolder;
+
+  /// Library: libraryCollapseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse'**
+  String get libraryCollapseFolder;
+
+  /// Library: libraryExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all'**
+  String get libraryExpandAll;
+
+  /// Library: libraryCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all'**
+  String get libraryCollapseAll;
+
+  /// Library: libraryLocateOpenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the open folder in the list'**
+  String get libraryLocateOpenFolder;
+
+  /// Library: libraryResizeSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to resize, double-click to reset'**
+  String get libraryResizeSidebar;
+
+  /// Library: libraryOpenPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in viewer'**
+  String get libraryOpenPhoto;
 }
 
 class _AppLocalizationsDelegate

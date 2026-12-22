@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/shimmer_placeholder.dart';
 import '../../data/services/thumbnail_cache.dart';
 import '../../domain/entities/catalog_image.dart';
 import '../../domain/entities/import_models.dart';
@@ -371,6 +372,7 @@ class _CandidateTile extends StatelessWidget {
                 Image(
                   image: CachedThumbnailImage(cache, image),
                   fit: BoxFit.cover,
+                  frameBuilder: ShimmerImageFrame.builder,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
                 PositionedDirectional(

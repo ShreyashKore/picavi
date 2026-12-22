@@ -173,6 +173,8 @@ class _ViewerThumbnailRailState extends State<ViewerThumbnailRail> {
         fit: BoxFit.cover,
         revision: image.revision,
         cacheWidth: ViewerThumbnailRail.cacheWidth,
+        gaplessPlayback: true,
+        shimmerWhileLoading: true,
         errorBuilder: errorBuilder,
       );
     }
@@ -189,6 +191,8 @@ class _ViewerThumbnailRailState extends State<ViewerThumbnailRail> {
           filePath: image.path,
           revision: image.revision,
           fit: BoxFit.cover,
+          gaplessPlayback: true,
+          shimmerWhileLoading: true,
           errorBuilder: errorBuilder,
         ),
         const PositionedDirectional(end: 3, bottom: 3, child: _EditedBadge()),

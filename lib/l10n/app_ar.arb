@@ -387,5 +387,22 @@
   "menuEditImage": "تحرير…",
   "menuFirstImage": "الصورة الأولى",
   "menuLastImage": "الصورة الأخيرة",
-  "menuZoomToFit": "ملاءمة النافذة"
+  "menuZoomToFit": "ملاءمة النافذة",
+  "thumbnailCacheTitle": "ذاكرة الصور المصغّرة",
+  "thumbnailCacheDescription": "{size} على القرص. تُبقي التمرير في المكتبة سريعًا.",
+  "thumbnailCacheEmpty": "لا توجد صور مصغّرة محفوظة",
+  "thumbnailCacheCalculating": "جارٍ حساب الحجم…",
+  "thumbnailCacheClear": "مسح…",
+  "thumbnailCacheClearTitle": "هل تريد مسح ذاكرة الصور المصغّرة؟",
+  "thumbnailCacheClearMessage": "سيؤدي هذا إلى تحرير {size}. سيُعاد إنشاء الصور المصغّرة أثناء التصفح، لذا قد تكون المكتبة أبطأ في البداية. لن تتأثر صورك وتعديلاتك وألبوماتك.",
+  "thumbnailCacheClearConfirm": "مسح",
+  "thumbnailCacheCleared": "تم مسح ذاكرة الصور المصغّرة",
+  "thumbnailCacheClearFailed": "تعذّر مسح ذاكرة الصور المصغّرة",
+  "libraryExpandFolder": "توسيع",
+  "libraryCollapseFolder": "طي",
+  "libraryExpandAll": "توسيع الكل",
+  "libraryCollapseAll": "طي الكل",
+  "libraryLocateOpenFolder": "إظهار المجلد المفتوح في القائمة",
+  "libraryResizeSidebar": "اسحب لتغيير الحجم، وانقر مرتين لإعادة الضبط",
+  "libraryOpenPhoto": "فتح في العارض"
 }

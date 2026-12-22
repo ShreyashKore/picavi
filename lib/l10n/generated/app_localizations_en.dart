@@ -1534,4 +1534,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuZoomToFit => 'Zoom to Fit';
+
+  @override
+  String get thumbnailCacheTitle => 'Thumbnail cache';
+
+  @override
+  String thumbnailCacheDescription(String size) {
+    return '$size on disk. Keeps the library quick to scroll.';
+  }
+
+  @override
+  String get thumbnailCacheEmpty => 'No thumbnails stored';
+
+  @override
+  String get thumbnailCacheCalculating => 'Calculating size…';
+
+  @override
+  String get thumbnailCacheClear => 'Clear…';
+
+  @override
+  String get thumbnailCacheClearTitle => 'Clear the thumbnail cache?';
+
+  @override
+  String thumbnailCacheClearMessage(String size) {
+    return 'This frees $size. Thumbnails will be regenerated as you browse, so the library may be slower at first. Your photos, edits and albums aren\'t affected.';
+  }
+
+  @override
+  String get thumbnailCacheClearConfirm => 'Clear';
+
+  @override
+  String get thumbnailCacheCleared => 'Thumbnail cache cleared';
+
+  @override
+  String get thumbnailCacheClearFailed => 'Couldn\'t clear the thumbnail cache';
+
+  @override
+  String get libraryExpandFolder => 'Expand';
+
+  @override
+  String get libraryCollapseFolder => 'Collapse';
+
+  @override
+  String get libraryExpandAll => 'Expand all';
+
+  @override
+  String get libraryCollapseAll => 'Collapse all';
+
+  @override
+  String get libraryLocateOpenFolder => 'Show the open folder in the list';
+
+  @override
+  String get libraryResizeSidebar => 'Drag to resize, double-click to reset';
+
+  @override
+  String get libraryOpenPhoto => 'Open in viewer';
 }

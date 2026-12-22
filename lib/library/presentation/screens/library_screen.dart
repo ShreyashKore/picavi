@@ -11,6 +11,7 @@ import '../../../collage/presentation/collage_dialogs.dart';
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../print_photos/presentation/print_flow.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../viewer/domain/services/file_operations_service.dart';
 import '../../../viewer/presentation/widgets/viewer_actions_menu.dart'
     show shareAnchorFor, trashNameFor;
 import '../../data/library_services.dart';
@@ -21,6 +22,7 @@ import '../models/folder_tree.dart';
 import '../models/library_state.dart';
 import '../widgets/library_dialogs.dart';
 import '../widgets/library_grid.dart';
+import '../widgets/library_photo_menu.dart';
 import '../widgets/library_sidebar.dart';
 import '../widgets/people_view.dart';
 import '../widgets/places_map.dart';
@@ -34,9 +36,13 @@ class LibraryScreen extends StatefulWidget {
     super.key,
     required this.services,
     required this.pickFolder,
+    this.openImagePath,
   });
 
   final LibraryServices services;
+
+  /// The image open in the viewer, if any.
+  final String? openImagePath;
 
   /// Asks the user for a folder to add; null if cancelled.
   final Future<String?> Function() pickFolder;
@@ -53,6 +59,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
   final ScrollController _scroll = ScrollController();
   Timer? _searchDebounce;
   final GlobalKey _shareKey = GlobalKey();
+  final GlobalKey _selectionBarKey = GlobalKey();
+
+  /// Room kept where the selection bar was just after a click closed it.
+  double _heldBarHeight = 0;
+  Timer? _heldBarTimer;
 
   /// Made when People is first opened; it keeps scanning in the background.
   PeopleController? _people;
@@ -79,6 +90,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _heldBarTimer?.cancel();
     _search.dispose();
     _scroll.dispose();
     _people?.dispose();
@@ -139,13 +151,156 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   void _onTap(CatalogImage image) {
+    final barHeight = _selectionBarKey.currentContext?.size?.height;
     final keyboard = HardwareKeyboard.instance;
     if (keyboard.isShiftPressed) {
       _controller.selectRange(image.path);
     } else if (keyboard.isMetaPressed || keyboard.isControlPressed) {
       _controller.toggleSelection(image.path);
     } else {
+      _controller.click(image.path);
+    }
+    if (barHeight != null && _controller.state.selection.isEmpty) {
+      _holdBarSpace(barHeight);
+    }
+  }
+
+  /// Keeps the grid from moving under the pointer when a click closes the
+  /// selection bar, as it may be the first of a double-click.
+  void _holdBarSpace(double height) {
+    _heldBarTimer?.cancel();
+    _heldBarHeight = height;
+    _heldBarTimer = Timer(
+      photoDoubleClickTime,
+      () => setState(() => _heldBarHeight = 0),
+    );
+  }
+
+  List<CatalogImage> get _selectedPhotos => [
+    for (final image in _controller.state.images)
+      if (_controller.state.selection.contains(image.path)) image,
+  ];
+
+  /// Right-click: the menu acts on the whole selection if [image] is part of
+  /// it, otherwise on [image] alone.
+  Future<void> _onContextMenu(CatalogImage image, Offset position) async {
+    if (!_controller.state.selection.contains(image.path)) {
       _controller.select(image.path);
+    }
+    await _showPhotoMenu(
+      position,
+      PhotoActions(
+        _selectedPhotos,
+        canShare: _controller.canShare,
+        inAlbum: _controller.state.source == LibrarySource.album,
+      ),
+      current: () => _selectedPhotos,
+    );
+  }
+
+  /// People's photos aren't part of the library's selection, so only what
+  /// works on the file itself is offered.
+  Future<void> _onPersonContextMenu(
+    CatalogImage image,
+    Offset position,
+  ) => _showPhotoMenu(
+    position,
+    PhotoActions([image], canShare: _controller.canShare, canOrganize: false),
+    current: () => [
+      for (final photo in _people?.state.personImages ?? const <CatalogImage>[])
+        if (photo.path == image.path) photo,
+    ],
+  );
+
+  /// [current] re-reads the photos after the menu closes: a rescan may have
+  /// dropped some while it was open.
+  Future<void> _showPhotoMenu(
+    Offset position,
+    PhotoActions actions, {
+    required List<CatalogImage> Function() current,
+  }) async {
+    final l10n = context.l10n;
+    final action = await showMenuAt(context, position, actions.menuItems(l10n));
+    if (action == null || !mounted) {
+      return;
+    }
+    if (action == PhotoAction.addToAlbum) {
+      final album = await showMenuAt(
+        context,
+        position,
+        albumMenuItems(l10n, _controller.state.albums),
+      );
+      if (album != null && mounted && current().isNotEmpty) {
+        await _addToAlbum(album);
+      }
+      return;
+    }
+    final photos = current();
+    if (photos.isNotEmpty) {
+      await _runPhotoAction(
+        action,
+        photos,
+        ShareAnchor(position.dx, position.dy, 1, 1),
+      );
+    }
+  }
+
+  /// Runs an action of the selection bar or the context menu.
+  Future<void> _runPhotoAction(
+    PhotoAction action,
+    List<CatalogImage> photos,
+    ShareAnchor shareAnchor,
+  ) async {
+    switch (action) {
+      case PhotoAction.open:
+        _open(photos.first);
+      case PhotoAction.star:
+        await _controller.toggleStarSelection();
+      case PhotoAction.addToAlbum:
+        break; // Picks an album first; see [_addToAlbum].
+      case PhotoAction.setLocation:
+        await _setLocation(photos);
+      case PhotoAction.print:
+        await _print(photos);
+      case PhotoAction.collage:
+        await _makeCollage(photos);
+      case PhotoAction.share:
+        await _controller.sharePhotos([
+          for (final photo in photos) photo.path,
+        ], shareAnchor);
+      case PhotoAction.removeFromAlbum:
+        await _controller.removeSelectionFromAlbum();
+      case PhotoAction.hide:
+        await _controller.setSelectionHidden(
+          !photos.every((photo) => photo.info.hidden),
+        );
+      case PhotoAction.reveal:
+        await widget.services.fileOperations.reveal(photos.first.path);
+      case PhotoAction.moveToTrash:
+        await _moveToTrash(photos);
+    }
+  }
+
+  /// Adds the selection to the album picked from [albumMenuItems].
+  Future<void> _addToAlbum(int choice) => choice == newAlbumChoice
+      ? _createAlbum()
+      : _controller.addSelectionToAlbum(choice);
+
+  Future<void> _moveToTrash(List<CatalogImage> photos) async {
+    final l10n = context.l10n;
+    final bin = trashNameFor(l10n);
+    final ok = await confirm(
+      context,
+      title: l10n.trashConfirmTitle(photos.length, bin),
+      message: l10n.trashConfirmMessage(bin),
+      confirmLabel: l10n.moveToTrashAction(photos.length, bin),
+    );
+    if (!ok || !mounted) {
+      return;
+    }
+    await _controller.moveToTrash([for (final photo in photos) photo.path]);
+    if (mounted && _controller.state.source == LibrarySource.people) {
+      await _people?.reload();
     }
   }
 
@@ -173,6 +328,22 @@ class _LibraryScreenState extends State<LibraryScreen> {
           await _controller.removeRoot(node.path);
         }
     }
+  }
+
+  /// The folder of the selected photo, else the one being browsed, else that
+  /// of the image open in the viewer.
+  String? _openFolder(LibraryState state) {
+    if (state.selection.isNotEmpty) {
+      final anchor = state.anchorPath;
+      return p.dirname(
+        state.selection.contains(anchor) ? anchor! : state.selection.first,
+      );
+    }
+    if (state.source == LibrarySource.folder && state.folder != null) {
+      return state.folder;
+    }
+    final openImage = widget.openImagePath;
+    return openImage == null ? null : p.dirname(openImage);
   }
 
   Future<void> _createAlbum() async {
@@ -243,11 +414,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
-  Future<void> _makeCollage() async {
-    final selected = [
-      for (final image in _controller.state.images)
-        if (_controller.state.selection.contains(image.path)) image,
-    ];
+  Future<void> _makeCollage(List<CatalogImage> selected) async {
     if (selected.length < 2) {
       return;
     }
@@ -431,6 +598,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
             children: [
               LibrarySidebar(
                 state: state,
+                settings: widget.services.settings,
+                openFolder: _openFolder(state),
                 onAllPhotos: () => unawaited(_controller.showAllPhotos()),
                 onStarred: () => unawaited(_controller.showStarred()),
                 onPeople: () {
@@ -467,7 +636,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     Expanded(child: _buildContent(state)),
                     if (state.selection.isNotEmpty &&
                         state.source != LibrarySource.people)
-                      _buildSelectionBar(state),
+                      _buildSelectionBar(state)
+                    else if (_heldBarHeight > 0)
+                      SizedBox(height: _heldBarHeight),
                   ],
                 ),
               ),
@@ -518,6 +689,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
         controller: _people!,
         cache: widget.services.thumbnails,
         onOpen: _open,
+        onContextMenu: (image, position) =>
+            unawaited(_onPersonContextMenu(image, position)),
       );
     }
     if (state.source == LibrarySource.places && state.images.isNotEmpty) {
@@ -558,6 +731,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
       scrollController: _scroll,
       onTap: _onTap,
       onOpen: _open,
+      onContextMenu: (image, position) =>
+          unawaited(_onContextMenu(image, position)),
     );
   }
 
@@ -611,6 +786,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       groupByMonth: false,
                       onTap: _onTap,
                       onOpen: _open,
+                      onContextMenu: (image, position) =>
+                          unawaited(_onContextMenu(image, position)),
                     ),
                   ),
                 ],
@@ -621,11 +798,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  Future<void> _print() async {
-    final selected = [
-      for (final image in _controller.state.images)
-        if (_controller.state.selection.contains(image.path)) image,
-    ];
+  Future<void> _print(List<CatalogImage> selected) async {
     final ok = await printPhotos(context, [
       for (final image in selected) CollagePhoto(image.path, image.edits),
     ], pixelSource: widget.services.pixelSource);
@@ -636,14 +809,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
-  Future<void> _setLocation() async {
-    final selected = [
-      for (final image in _controller.state.images)
-        if (_controller.state.selection.contains(image.path)) image,
-    ];
-    if (selected.isEmpty) {
-      return;
-    }
+  Future<void> _setLocation(List<CatalogImage> selected) async {
     final choice = await showLocationPicker(
       context,
       initial: selected
@@ -658,114 +824,59 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildSelectionBar(LibraryState state) {
     final l10n = context.l10n;
-    final selected = [
-      for (final image in state.images)
-        if (state.selection.contains(image.path)) image,
-    ];
-    final allStarred = selected.every((image) => image.info.starred);
-    final allHidden = selected.every((image) => image.info.hidden);
-    final count = selected.length;
+    final selected = _selectedPhotos;
+    final actions = PhotoActions(
+      selected,
+      canShare: _controller.canShare,
+      inAlbum: state.source == LibrarySource.album,
+    );
 
     return Material(
+      key: _selectionBarKey,
       color: AppColors.panel,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         // Actions wrap onto a second line when the window is narrow.
         child: Row(
           children: [
-            Text(l10n.selectionCount(count)),
+            Text(l10n.selectionCount(selected.length)),
             const SizedBox(width: 12),
             Expanded(
               child: Wrap(
                 alignment: WrapAlignment.end,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  TextButton.icon(
-                    onPressed: () =>
-                        unawaited(_controller.toggleStarSelection()),
-                    icon: Icon(
-                      allStarred
-                          ? Icons.star_rounded
-                          : Icons.star_outline_rounded,
-                    ),
-                    label: Text(
-                      allStarred ? l10n.libraryUnstar : l10n.libraryStar,
-                    ),
-                  ),
-                  PopupMenuButton<int>(
-                    tooltip: l10n.libraryAddToAlbum,
-                    onSelected: (id) => id < 0
-                        ? unawaited(_createAlbum())
-                        : unawaited(_controller.addSelectionToAlbum(id)),
-                    itemBuilder: (context) => [
-                      for (final album in state.albums)
-                        PopupMenuItem(value: album.id, child: Text(album.name)),
-                      if (state.albums.isNotEmpty) const PopupMenuDivider(),
-                      PopupMenuItem(
-                        value: -1,
-                        child: Text(l10n.libraryNewAlbum),
-                      ),
-                    ],
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.collections_bookmark_outlined,
-                            size: 18,
+                  for (final action in actions.forBar)
+                    if (action == PhotoAction.addToAlbum)
+                      PopupMenuButton<int>(
+                        tooltip: l10n.libraryAddToAlbum,
+                        onSelected: (album) => unawaited(_addToAlbum(album)),
+                        itemBuilder: (context) =>
+                            albumMenuItems(l10n, state.albums),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Row(
+                            children: [
+                              Icon(actions.icon(action), size: 18),
+                              const SizedBox(width: 6),
+                              Text(actions.label(l10n, action)),
+                            ],
                           ),
-                          const SizedBox(width: 6),
-                          Text(l10n.libraryAddToAlbum),
-                        ],
+                        ),
+                      )
+                    else
+                      TextButton.icon(
+                        key: action == PhotoAction.share ? _shareKey : null,
+                        onPressed: () => unawaited(
+                          _runPhotoAction(
+                            action,
+                            selected,
+                            shareAnchorFor(_shareKey),
+                          ),
+                        ),
+                        icon: Icon(actions.icon(action)),
+                        label: Text(actions.label(l10n, action)),
                       ),
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => unawaited(_setLocation()),
-                    icon: const Icon(Icons.add_location_alt_outlined),
-                    label: Text(l10n.placesSetLocation),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => unawaited(_print()),
-                    icon: const Icon(Icons.print_outlined),
-                    label: Text(l10n.printAction(count)),
-                  ),
-                  if (count > 1)
-                    TextButton.icon(
-                      onPressed: () => unawaited(_makeCollage()),
-                      icon: const Icon(Icons.dashboard_outlined),
-                      label: Text(l10n.collageButton),
-                    ),
-                  if (_controller.canShare)
-                    TextButton.icon(
-                      key: _shareKey,
-                      onPressed: () => unawaited(
-                        _controller.shareSelection(shareAnchorFor(_shareKey)),
-                      ),
-                      icon: const Icon(Icons.share_outlined),
-                      label: Text(l10n.shareAction(count)),
-                    ),
-                  if (state.source == LibrarySource.album)
-                    TextButton.icon(
-                      onPressed: () =>
-                          unawaited(_controller.removeSelectionFromAlbum()),
-                      icon: const Icon(Icons.remove_circle_outline),
-                      label: Text(l10n.libraryRemoveFromAlbum),
-                    ),
-                  TextButton.icon(
-                    onPressed: () =>
-                        unawaited(_controller.setSelectionHidden(!allHidden)),
-                    icon: Icon(
-                      allHidden
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                    ),
-                    label: Text(
-                      allHidden
-                          ? l10n.showInLibraryAction(count)
-                          : l10n.hideFromLibraryAction(count),
-                    ),
-                  ),
                 ],
               ),
             ),

@@ -85,7 +85,8 @@ lib/
                        ThumbnailCache + CachedThumbnailImage, HashingDuplicateFinder,
                        SidecarPhotoInfoRepository, LibraryServices (opens it all)
     presentation/      LibraryController + LibraryState, LibraryScreen, DuplicatesScreen,
-                       sidebar, grid, folder tree
+                       sidebar (one two_dimensional_scrollables TreeView), grid, folder tree,
+                       library_photo_menu.dart (actions shared by selection bar + context menu)
   collage/             collage + contact sheet maker: CollageOptions/CollageService (domain),
                        collage_renderer.dart (pure-Dart layouts) + RasterCollageService (data),
                        options dialog (presentation)
@@ -206,3 +207,6 @@ or a service, add or extend a fake and assert on the resulting `ViewerState`.
   Keep the list in [keyboard_shortcuts_dialog.dart](lib/viewer/presentation/widgets/keyboard_shortcuts_dialog.dart) in sync.
 - Only the dark theme exists — there is no light theme.
 - `AppImage` handles both raster images and SVGs; use it instead of raw `Image`.
+- Loading thumbnails shimmer (`ShimmerImageFrame.builder`, or `AppImage.shimmerWhileLoading`),
+  so `pumpAndSettle` times out in widget tests while one is still loading; pump fixed
+  frames instead.

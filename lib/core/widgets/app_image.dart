@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 
 import '../../viewer/domain/constants/supported_image_extensions.dart';
 import '../images/system_decoded_image.dart';
+import 'shimmer_placeholder.dart';
 
 class AppImage extends StatelessWidget {
   const AppImage({
@@ -26,6 +27,7 @@ class AppImage extends StatelessWidget {
     this.filterQuality = FilterQuality.medium,
     this.semanticLabel,
     this.excludeFromSemantics = false,
+    this.shimmerWhileLoading = false,
     this.cacheWidth,
     this.cacheHeight,
     this.frameBuilder,
@@ -53,6 +55,7 @@ class AppImage extends StatelessWidget {
     this.filterQuality = FilterQuality.medium,
     this.semanticLabel,
     this.excludeFromSemantics = false,
+    this.shimmerWhileLoading = false,
     this.cacheWidth,
     this.cacheHeight,
     this.frameBuilder,
@@ -85,6 +88,7 @@ class AppImage extends StatelessWidget {
     this.filterQuality = FilterQuality.medium,
     this.semanticLabel,
     this.excludeFromSemantics = false,
+    this.shimmerWhileLoading = false,
     this.cacheWidth,
     this.cacheHeight,
     this.frameBuilder,
@@ -119,6 +123,11 @@ class AppImage extends StatelessWidget {
   final FilterQuality filterQuality;
   final String? semanticLabel;
   final bool excludeFromSemantics;
+
+  /// Shows a subtle shimmer until the image is ready. Needs bounded
+  /// constraints; ignored where [frameBuilder] (or, for SVGs,
+  /// [loadingBuilder]) is given.
+  final bool shimmerWhileLoading;
   final int? cacheWidth;
   final int? cacheHeight;
   final ImageFrameBuilder? frameBuilder;
@@ -212,10 +221,12 @@ class AppImage extends StatelessWidget {
         matchTextDirection: matchTextDirection,
         semanticsLabel: semanticLabel,
         excludeFromSemantics: excludeFromSemantics,
-        placeholderBuilder: loadingBuilder == null
-            ? null
-            : (context) =>
-                  loadingBuilder!(context, const SizedBox.shrink(), null),
+        placeholderBuilder: loadingBuilder != null
+            ? (context) =>
+                  loadingBuilder!(context, const SizedBox.shrink(), null)
+            : shimmerWhileLoading
+            ? (_) => const ShimmerPlaceholder()
+            : null,
         errorBuilder: errorBuilder == null
             ? null
             : (context, error, stackTrace) =>
@@ -236,7 +247,9 @@ class AppImage extends StatelessWidget {
       filterQuality: filterQuality,
       semanticLabel: semanticLabel,
       excludeFromSemantics: excludeFromSemantics,
-      frameBuilder: frameBuilder,
+      frameBuilder:
+          frameBuilder ??
+          (shimmerWhileLoading ? ShimmerImageFrame.builder : null),
       loadingBuilder: loadingBuilder,
       errorBuilder: errorBuilder,
       opacity: opacity,

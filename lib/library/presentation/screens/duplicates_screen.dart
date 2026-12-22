@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/shimmer_placeholder.dart';
 import '../../../viewer/presentation/widgets/viewer_actions_menu.dart'
     show trashNameFor;
 import '../../data/services/thumbnail_cache.dart';
@@ -146,6 +147,7 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
                                   image,
                                 ),
                                 fit: BoxFit.cover,
+                                frameBuilder: ShimmerImageFrame.builder,
                                 errorBuilder: (_, _, _) => const ColoredBox(
                                   color: AppColors.brokenImage,
                                 ),

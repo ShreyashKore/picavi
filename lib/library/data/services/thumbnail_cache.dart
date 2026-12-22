@@ -18,11 +18,12 @@ import '../../../editor/domain/entities/image_edits.dart';
 import '../../../editor/domain/entities/rgba_image.dart';
 import '../../../editor/domain/services/image_pixel_source.dart';
 import '../../domain/entities/catalog_image.dart';
+import '../../domain/services/thumbnail_cache_store.dart';
 
 /// Small JPEG thumbnails on disk, so a big library scrolls quickly after
 /// the first visit. A thumbnail is keyed by the photo's path, size,
 /// modification time and edits: changing any of them makes a new one.
-class ThumbnailCache {
+class ThumbnailCache implements ThumbnailCacheStore {
   ThumbnailCache(
     this.directory, {
     this.pixelSource = const FlutterImagePixelSource(),
@@ -106,15 +107,86 @@ class ThumbnailCache {
     }
   }
 
-  /// Deletes every cached thumbnail.
-  Future<void> clear() async {
+  @override
+  Future<int?> sizeInBytes() async {
     try {
-      final dir = Directory(directory);
-      if (await dir.exists()) {
-        await dir.delete(recursive: true);
-      }
+      return await _measureInIsolate(directory);
+    } catch (error) {
+      debugPrint('Unable to measure thumbnails: $error');
+      return null;
+    }
+  }
+
+  /// Safe while thumbnails are being made, by this or another instance: the
+  /// folders stay, and a thumbnail whose temporary file goes is still shown,
+  /// just not stored.
+  @override
+  Future<bool> clear() async {
+    try {
+      return await _clearInIsolate(directory);
     } catch (error) {
       debugPrint('Unable to clear thumbnails: $error');
+      return false;
+    }
+  }
+
+  // Static, so the isolate is only sent the path and not this cache.
+  static Future<int> _measureInIsolate(String directory) =>
+      Isolate.run(() => _measure(directory));
+
+  static Future<bool> _clearInIsolate(String directory) =>
+      Isolate.run(() => _deleteAll(directory));
+
+  static int _measure(String directory) {
+    var total = 0;
+    for (final file in _storedFiles(directory)) {
+      try {
+        total += file.lengthSync();
+      } on FileSystemException {
+        // Deleted or replaced since it was listed.
+      }
+    }
+    return total;
+  }
+
+  static bool _deleteAll(String directory) {
+    var complete = true;
+    for (final file in _storedFiles(directory)) {
+      try {
+        file.deleteSync();
+      } on PathNotFoundException {
+        // Already gone.
+      } on FileSystemException catch (error) {
+        // A temporary file may be in use by a thumbnail being written.
+        if (!file.path.endsWith('.tmp')) {
+          debugPrint('Unable to delete a thumbnail: $error');
+          complete = false;
+        }
+      }
+    }
+    return complete;
+  }
+
+  static final RegExp _folderName = RegExp(r'^[0-9a-f]{2}$');
+  static final RegExp _fileName = RegExp(r'^[0-9a-f]{40}\.jpg(\.tmp)?$');
+
+  /// The files this cache wrote (see [fileFor]) and nothing else: links and
+  /// unknown files are skipped. Throws if a folder can't be listed.
+  static Iterable<File> _storedFiles(String directory) sync* {
+    for (final folder in _list(directory).whereType<Directory>()) {
+      if (_folderName.hasMatch(p.basename(folder.path))) {
+        yield* _list(folder.path).whereType<File>().where(
+          (file) => _fileName.hasMatch(p.basename(file.path)),
+        );
+      }
+    }
+  }
+
+  static List<FileSystemEntity> _list(String path) {
+    try {
+      return Directory(path).listSync(followLinks: false);
+    } on PathNotFoundException {
+      return const [];
     }
   }
 

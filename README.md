@@ -186,7 +186,9 @@ Press `?` in the viewer to see these in the app.
 
 | Keys | Action |
 |---|---|
-| Click, `⌘`/`Ctrl`-click, `Shift`-click | Select photos |
+| Click, `⌘`/`Ctrl`-click, `Shift`-click | Select photos; click the only selected photo to deselect it |
+| Right-click | Options for the photo, folder or album |
+| `↑` `↓` `←` `→` in the sidebar | Move between rows, collapse and expand folders |
 | Double-click, `Enter` | Open in the viewer |
 | `⌘A` / `Ctrl+A` | Select all |
 | `Esc` | Clear selection, or go back |

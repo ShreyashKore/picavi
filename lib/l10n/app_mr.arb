@@ -387,5 +387,22 @@
   "menuEditImage": "संपादित करा…",
   "menuFirstImage": "पहिली प्रतिमा",
   "menuLastImage": "शेवटची प्रतिमा",
-  "menuZoomToFit": "विंडोमध्ये बसवा"
+  "menuZoomToFit": "विंडोमध्ये बसवा",
+  "thumbnailCacheTitle": "थंबनेल कॅशे",
+  "thumbnailCacheDescription": "डिस्कवर {size}. यामुळे लायब्ररी वेगाने स्क्रोल होते.",
+  "thumbnailCacheEmpty": "कोणतेही थंबनेल साठवलेले नाहीत",
+  "thumbnailCacheCalculating": "आकार मोजत आहे…",
+  "thumbnailCacheClear": "साफ करा…",
+  "thumbnailCacheClearTitle": "थंबनेल कॅशे साफ करायचा?",
+  "thumbnailCacheClearMessage": "यामुळे {size} जागा मोकळी होईल. ब्राउझ करताना थंबनेल पुन्हा तयार केले जातील, त्यामुळे सुरुवातीला लायब्ररी मंद वाटू शकते. तुमचे फोटो, संपादने आणि अल्बम यांवर परिणाम होणार नाही.",
+  "thumbnailCacheClearConfirm": "साफ करा",
+  "thumbnailCacheCleared": "थंबनेल कॅशे साफ केला",
+  "thumbnailCacheClearFailed": "थंबनेल कॅशे साफ करता आला नाही",
+  "libraryExpandFolder": "विस्तृत करा",
+  "libraryCollapseFolder": "संक्षिप्त करा",
+  "libraryExpandAll": "सर्व विस्तृत करा",
+  "libraryCollapseAll": "सर्व संक्षिप्त करा",
+  "libraryLocateOpenFolder": "उघडलेले फोल्डर सूचीत दाखवा",
+  "libraryResizeSidebar": "आकार बदलण्यासाठी ड्रॅग करा, रीसेट करण्यासाठी डबल-क्लिक करा",
+  "libraryOpenPhoto": "व्ह्यूअरमध्ये उघडा"
 }

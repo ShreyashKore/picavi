@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/shimmer_placeholder.dart';
 import '../../data/services/thumbnail_cache.dart';
 import '../../domain/entities/catalog_image.dart';
 import '../../domain/entities/face.dart';
@@ -19,11 +20,15 @@ class PeopleView extends StatefulWidget {
     required this.controller,
     required this.cache,
     required this.onOpen,
+    this.onContextMenu,
   });
 
   final PeopleController controller;
   final ThumbnailCache cache;
   final ValueChanged<CatalogImage> onOpen;
+
+  /// A right-click on one of a person's photos.
+  final void Function(CatalogImage image, Offset globalPosition)? onContextMenu;
 
   @override
   State<PeopleView> createState() => _PeopleViewState();
@@ -49,6 +54,10 @@ class _PeopleViewState extends State<PeopleView> {
   }
 
   void _onChanged() {
+    // Forget the selected photo once it is gone or another person is shown.
+    _personSelection = _personSelection.intersection({
+      for (final image in _controller.state.personImages) image.path,
+    });
     if (_controller.state.saveFailed && mounted) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -318,8 +327,18 @@ class _PeopleViewState extends State<PeopleView> {
             cache: widget.cache,
             tileExtent: 170,
             groupByMonth: true,
-            onTap: (image) => setState(() => _personSelection = {image.path}),
+            onTap: (image) => setState(
+              () => _personSelection = _personSelection.contains(image.path)
+                  ? const {}
+                  : {image.path},
+            ),
             onOpen: widget.onOpen,
+            onContextMenu: widget.onContextMenu == null
+                ? null
+                : (image, position) {
+                    setState(() => _personSelection = {image.path});
+                    widget.onContextMenu!(image, position);
+                  },
           ),
         ),
       ],
@@ -344,7 +363,12 @@ class _FaceCrop extends StatelessWidget {
               color: AppColors.brokenImage,
               child: Icon(Icons.face_outlined),
             )
-          : Image.memory(crop, fit: BoxFit.cover, gaplessPlayback: true),
+          : Image.memory(
+              crop,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+              frameBuilder: ShimmerImageFrame.builder,
+            ),
     );
     return circle
         ? ClipOval(child: child)

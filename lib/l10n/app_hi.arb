@@ -387,5 +387,22 @@
   "menuEditImage": "संपादित करें…",
   "menuFirstImage": "पहली छवि",
   "menuLastImage": "आखिरी छवि",
-  "menuZoomToFit": "विंडो में फ़िट करें"
+  "menuZoomToFit": "विंडो में फ़िट करें",
+  "thumbnailCacheTitle": "थंबनेल कैश",
+  "thumbnailCacheDescription": "डिस्क पर {size}। इससे लाइब्रेरी तेज़ी से स्क्रॉल होती है।",
+  "thumbnailCacheEmpty": "कोई थंबनेल सहेजा नहीं गया है",
+  "thumbnailCacheCalculating": "आकार की गणना हो रही है…",
+  "thumbnailCacheClear": "साफ़ करें…",
+  "thumbnailCacheClearTitle": "थंबनेल कैश साफ़ करें?",
+  "thumbnailCacheClearMessage": "इससे {size} जगह खाली होगी। ब्राउज़ करते समय थंबनेल फिर से बनाए जाएँगे, इसलिए शुरू में लाइब्रेरी धीमी हो सकती है। आपकी फ़ोटो, संपादन और एल्बम पर कोई असर नहीं पड़ेगा।",
+  "thumbnailCacheClearConfirm": "साफ़ करें",
+  "thumbnailCacheCleared": "थंबनेल कैश साफ़ किया गया",
+  "thumbnailCacheClearFailed": "थंबनेल कैश साफ़ नहीं किया जा सका",
+  "libraryExpandFolder": "विस्तृत करें",
+  "libraryCollapseFolder": "संक्षिप्त करें",
+  "libraryExpandAll": "सभी विस्तृत करें",
+  "libraryCollapseAll": "सभी संक्षिप्त करें",
+  "libraryLocateOpenFolder": "खुला फ़ोल्डर सूची में दिखाएँ",
+  "libraryResizeSidebar": "आकार बदलने के लिए खींचें, रीसेट करने के लिए डबल-क्लिक करें",
+  "libraryOpenPhoto": "व्यूअर में खोलें"
 }

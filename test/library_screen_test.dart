@@ -37,7 +37,10 @@ void main() {
       );
       await tester.pump();
     }
-    await tester.pumpAndSettle();
+    // Not pumpAndSettle: thumbnails that are still loading shimmer forever.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
   }
 
   FakeFaceDetector detector = FakeFaceDetector({});
